@@ -7,7 +7,7 @@
     "email": "team@manifestx.dev"
   },
   "homepage": "https://manifestx.dev",
-  "repository": "https://github.com/Manifest-X/claude-plugin",
+  "repository": "https://github.com/Manifest-X/manifest-plugin",
   "license": "MIT",
   "keywords": ["manifest x", "manifestx", "publish with manifest"],
   "logo": "icon.png"

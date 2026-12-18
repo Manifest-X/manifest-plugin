@@ -59,13 +59,13 @@ skill walks through the first publish or first build.
 - **Claude (web and desktop):** open **Customize > Plugins > Discover**, find
   **Manifest X**, and add it. If Discover doesn't show it, open
   **Customize > Plugins > Add > Add marketplace > Add from a repository**,
-  paste `https://github.com/Manifest-X/claude-plugin`, then add the
+  paste `https://github.com/Manifest-X/manifest-plugin`, then add the
   **Manifest X** plugin.
 - **Claude Code (terminal):** run `/plugin` and find Manifest X in the directory,
   or add this repository as a marketplace:
 
   ```
-  /plugin marketplace add Manifest-X/claude-plugin
+  /plugin marketplace add Manifest-X/manifest-plugin
   /plugin install mnfst@mnfst
   ```
 

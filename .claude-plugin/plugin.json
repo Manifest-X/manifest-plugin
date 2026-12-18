@@ -9,7 +9,7 @@
     "url": "https://manifestx.dev"
   },
   "homepage": "https://manifestx.dev/docs/ai",
-  "repository": "https://github.com/Manifest-X/claude-plugin",
+  "repository": "https://github.com/Manifest-X/manifest-plugin",
   "license": "MIT",
   "keywords": [
     "hosting",
