@@ -311,6 +311,5 @@ The contributor is a builder, not necessarily an engineer.
   Please reconnect the Manifest connector, then tell me to continue," and wait.
 - If a skill names a Manifest tool you don't have, the app's tool list is
   stale; the feature isn't missing or gated. Ask the user to refresh the
-  Manifest connector (Claude: Settings → Connectors → Manifest, or
-  **Customize > Plugins > Manifest > Connectors**; Claude Code: `/mcp`), then
-  start a new session.
+  Manifest connection (Claude app: **Plugins > Manifest X**; Claude Code:
+  `/mcp`; other apps: their plugin or MCP settings), then start a new session.

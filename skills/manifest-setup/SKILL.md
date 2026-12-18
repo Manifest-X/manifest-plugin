@@ -16,19 +16,21 @@ Check first: call `manifest_status` (or `manifest_list_projects`). If it
 answers, the connection works. If Manifest tools are missing or a result says
 `auth_required`:
 
-- **In Claude chat and Cowork**: open **Customize > Plugins**, select **Manifest**,
-  and connect the Manifest connector on its **Connectors** tab. A browser
-  sign-in follows; it creates a Manifest account if the user has none. On Team
-  and Enterprise plans an Owner may need to add the connector for the
-  organization first.
+- **In the Claude app**: open **Plugins**, select **Manifest X**, then
+  **Finish setup** (or **Connect** next to Manifest). A browser sign-in
+  follows; it creates a Manifest account if the user has none. On Team and
+  Enterprise plans an Owner may need to add the plugin for the organization
+  first.
 - **In Claude Code**: run `/mcp`, choose the Manifest server, and authenticate.
   The browser sign-in opens.
+- **In other apps** (ChatGPT, Codex, Grok Build and others): open the app's
+  plugin or MCP settings, find the Manifest server, and connect it. The same
+  browser sign-in opens.
 
 If Manifest answers but a skill names a Manifest tool you don't have, the app's
 tool list is stale; the feature isn't missing or gated. Ask the user to refresh
-the Manifest connector (Claude: Settings → Connectors → Manifest, or
-**Customize > Plugins > Manifest > Connectors**; Claude Code: `/mcp`), then
-start a new session.
+the Manifest connection (Claude app: **Plugins > Manifest X**; Claude Code:
+`/mcp`; other apps: their plugin or MCP settings), then start a new session.
 
 There are no sign-in tools and no API key to paste for interactive use. Tell the
 user plainly: "You'll need to sign in to Manifest. Connect it, then tell me to

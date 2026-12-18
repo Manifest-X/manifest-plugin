@@ -21,6 +21,10 @@ const ui = oai.interface ?? {};
 for (const key of ['version', 'homepage', 'repository', 'license']) {
   check(portable[key] === claude[key], `${key} differs between plugin.json and .claude-plugin/plugin.json`);
 }
+const grok = read('.cursor-plugin/plugin.json');
+for (const key of ['version', 'repository', 'license']) {
+  check(portable[key] === grok[key], `${key} differs between plugin.json and .cursor-plugin/plugin.json`);
+}
 for (const key of ['supportURL', 'privacyPolicyURL', 'termsOfServiceURL']) {
   check(/^https:\/\//.test(ui[key] ?? ''), `${key} missing`);
 }
