@@ -56,11 +56,9 @@ skill walks through the first publish or first build.
 
 ### Install
 
-- **Claude (web and desktop):** open **Customize > Plugins > Discover**, find
-  **Manifest X**, and add it. If Discover doesn't show it, open
-  **Customize > Plugins > Add > Add marketplace > Add from a repository**,
-  paste `https://github.com/Manifest-X/manifest-plugin`, then add the
-  **Manifest X** plugin.
+- **Claude (web and desktop):** open **Plugins > Add > Add marketplace > Add
+  from a repository**, paste `https://github.com/Manifest-X/manifest-plugin`,
+  select **Sync**, then **Add** next to **Manifest X**.
 - **Claude Code (terminal):** run `/plugin` and find Manifest X in the directory,
   or add this repository as a marketplace:
 
@@ -71,11 +69,10 @@ skill walks through the first publish or first build.
 
 ### Connect and sign in
 
-- **Claude chat and Cowork:** in **Customize > Plugins > Manifest**, open the
-  **Connectors** tab and connect Manifest. A browser sign-in follows; if you
-  don't have a Manifest account yet, you can create one there. On Team and
-  Enterprise plans, an Owner may need to add the connector for the
-  organization first.
+- **Claude chat and Cowork:** open **Plugins**, select **Manifest X**, then
+  **Finish setup**. A browser sign-in follows; if you don't have a Manifest
+  account yet, you can create one there. On Team and Enterprise plans, an
+  Owner may need to add the plugin for the organization first.
 - **Claude Code:** run `/mcp`, choose the Manifest server, and authenticate.
 
 ### Commands and publishing
