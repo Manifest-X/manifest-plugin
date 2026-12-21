@@ -1,6 +1,6 @@
 {
   "name": "mnfst",
-  "description": "Publish websites and apps you build with Claude. Includes free hosting, custom domains, preview links, and analytics.",
+  "description": "Publish websites and apps you build with your AI. Includes free hosting, custom domains, preview links, and analytics.",
   "owner": {
     "name": "MNFST OÜ",
     "email": "team@manifestx.dev",
@@ -10,7 +10,7 @@
     {
       "name": "mnfst",
       "source": "./",
-      "description": "Publish websites and apps you build with Claude. Includes free hosting, custom domains, preview links, and analytics."
+      "description": "Publish websites and apps you build with your AI. Includes free hosting, custom domains, preview links, and analytics."
     }
   ]
 }

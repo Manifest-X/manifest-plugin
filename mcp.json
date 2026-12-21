@@ -8,7 +8,12 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
-            "client": { "mode": "dcr" }
+            "authorizationUrl": "https://mcp.manifestx.dev/oauth/authorize",
+            "tokenUrl": "https://mcp.manifestx.dev/oauth/token",
+            "registrationUrl": "https://mcp.manifestx.dev/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
           }
         }
       }
