@@ -34,7 +34,7 @@ Two facts that make this clean:
      "version": "0.0.1",
      "configurations": [
        { "name": "<child-folder>", "runtimeExecutable": "npx",
-         "runtimeArgs": ["mnfst-run", "--no-open"], "cwd": "<child-folder>", "autoPort": true }
+         "runtimeArgs": ["mnfst-run", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
      ]
    }
    ```
@@ -44,6 +44,8 @@ Two facts that make this clean:
      browser; without this flag `mnfst-run` also pops a separate OS browser tab
      on every start. (`mnfst-run` auto-detects Claude Code and suppresses it
      anyway, but the explicit flag guarantees it regardless of env.)
+   - **Include `--edit`.** It makes the preview editable: a bar at the bottom of
+     the page lets the user change content in place, saved to the project's files.
    - **Merge, don't clobber:** if a parent `launch.json` already exists, add the
      missing project configs and leave any non-Manifest entries alone.
 
