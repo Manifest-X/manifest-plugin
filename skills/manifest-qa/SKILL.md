@@ -17,7 +17,7 @@ routes and dev server, and skip the Manifest-specific checks (`x-route`,
 
 This is the **functional/quality** gate. It pairs with two others (don't
 duplicate them): **manifest-seo** owns crawlability/metadata, and rendering
-(`npx mnfst-render`) owns the prerendered output. Run QA on the running app
+(`npx mnfst-render@0.5.76`) owns the prerendered output. Run QA on the running app
 (and, for website projects, also spot-check the rendered `/website`).
 
 **Manifest-idiom adherence is NOT enforced here — it's enforced at authoring.**
@@ -63,7 +63,7 @@ chat with no shell, publish to staging and check the staging URL instead), then 
 7. **Data & state.** Registered data sources actually load and render; persisted
    or dynamic state behaves on reload (and, if Appwrite-backed, when signed in).
 
-For **website (render) projects**, after `npx mnfst-render` also open a couple
+For **website (render) projects**, after `npx mnfst-render@0.5.76` also open a couple
 of `/website/<route>/index.html` to confirm the static output matches the live
 app, then hand metadata to the **manifest-seo** pre-publish check.
 

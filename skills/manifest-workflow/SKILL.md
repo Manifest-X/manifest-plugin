@@ -133,7 +133,7 @@ Rules:
   `/website` folder): no build. `source='spa'`, served from the root.
 - **Manifest framework, website** (a `prerender` block, or a `/website`
   folder): `source='render'`. With a shell, the publish command renders the
-  site itself; don't run `npx mnfst-render` separately unless you want to check
+  site itself; don't run `npx mnfst-render@0.5.76` separately unless you want to check
   the fresh output first (see the managed flow).
 - **Any other framework** (React/Vite, Astro, Hugo, Eleventy, plain HTML…):
   keep its framework and conventions; never convert it to Manifest unless the
@@ -171,7 +171,7 @@ address. Write the command yourself from this template and fill in only
 `upload_url`, in single quotes:
 
 ```
-MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish --env <staging|production> --source <spa|render>
+MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>
 ```
 
 - `--env` and `--source` are the values you passed. Add
@@ -213,7 +213,7 @@ user what is uploaded and which folder goes online.
    build.
 3. **Check before shipping.** If functionality changed, run the
    **manifest-qa** pass. For a Manifest website, to run the **manifest-seo**
-   pre-publish check on fresh output, run `npx mnfst-render` first, check
+   pre-publish check on fresh output, run `npx mnfst-render@0.5.76` first, check
    `/website`, then append `--no-render` to the publish command so it doesn't
    render twice. Report issues briefly and offer to fix; don't block if the
    user says ship anyway.
@@ -231,7 +231,7 @@ user what is uploaded and which folder goes online.
   `manifest_domain_status` checks it.
 - **Rollback** ("roll it back"): `manifest_rollback` changes the live site, so
   first confirm with the user, naming the site and the version it will return
-  to. **Export**: `manifest_export` returns a one-time download link; give it
+  to. **Export**: `manifest_export` returns a download link (valid 7 days); give it
   to the user to open in their browser and don't fetch it yourself.
 - If the user asks to undo a publish and the tool says the plan doesn't include it, say so plainly, once, and
   offer the free route: publish the previous version again from source.

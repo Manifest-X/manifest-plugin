@@ -56,7 +56,7 @@ answer "did this change break something".
 
 1. `manifest_deployments` — list the versions, each with its `deployment_id`, when
    it was published, and which is currently live. Pick the last-known-good one.
-2. `manifest_export` with that `deployment_id` returns a one-time download link
+2. `manifest_export` with that `deployment_id` returns a download link (valid 7 days)
    for that exact version's files (it works on retained superseded deployments,
    not just the live one). Give the user the link to open in their browser;
    don't fetch it yourself. Once they've unzipped it somewhere, open that copy in

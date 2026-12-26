@@ -79,7 +79,7 @@ continue." A signed-in user with no projects is the normal start.
   - Create the project with `manifest_init` `mode: 'attach'`, record its
     **Project id** in the block, and write none of the returned files (as in
     section 2). Scaffold the starter template with
-    `npx mnfst-starter --here --name '<project name>'`, using the name you
+    `npx mnfst-starter@1.6.29 --here --name '<project name>'`, using the name you
     passed to `manifest_init` (letters, digits, spaces, `.`, `_`, `-` only).
     This runs the `mnfst-starter` package from npm and writes only the template
     files and `.gitignore`.

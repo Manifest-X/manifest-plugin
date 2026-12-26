@@ -55,7 +55,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
 1. **Install the runtime, the platforms the user chose, and the build tools:**
    ```bash
    npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android @capacitor/splash-screen @capacitor/status-bar
-   npm install -D mnfst-render@^0.5.56 @capacitor/assets puppeteer
+   npm install -D mnfst-render@0.5.76 @capacitor/assets puppeteer
    ```
    Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json` and `node_modules/` if the project had neither. That's expected. `mnfst-render` needs Puppeteer to prerender: in the project, or (from mnfst-render 0.5.66) one global install that serves every project on the device. If `npm ls -g puppeteer` shows it, drop `puppeteer` from the line above.
 2. **Install the plugins for the capabilities you use.** Without its plugin, a magic falls back to web behaviour (Web Share, a file input, `navigator.vibrate`, the Notification API), and `$biometric` reports unsupported:

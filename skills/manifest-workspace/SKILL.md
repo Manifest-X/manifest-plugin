@@ -34,7 +34,7 @@ Two facts that make this clean:
      "version": "0.0.1",
      "configurations": [
        { "name": "<child-folder>", "runtimeExecutable": "npx",
-         "runtimeArgs": ["mnfst-run", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
+         "runtimeArgs": ["mnfst-run@1.0.38", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
      ]
    }
    ```

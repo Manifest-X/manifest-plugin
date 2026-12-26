@@ -91,7 +91,7 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
+- **Locally:** `npx mnfst-render@0.5.76` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
 
 ### Verify
 
@@ -101,7 +101,7 @@ Without prerendering, search engines and AI crawlers see little more than the em
 
 ## Pre-publish SEO check (run before a website goes live)
 
-When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render`),
+When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.76`),
 do a quick SEO pass on the rendered `/website` output **before pushing** —
 catching problems while they're still cheap to fix and before crawlers see
 them. With server prerendering instead, run the same checks on the live URL a few

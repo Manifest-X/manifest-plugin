@@ -12,7 +12,7 @@ There is no local preview here: nothing can run on the user's computer from this
 
 1. **Already running?** If a preview server is already running for this folder, report its URL and stop.
 2. **Start the server** in the background, from the project root:
-   - **Manifest framework project** (a Manifest `manifest.json`): `npx mnfst-run --no-open --edit`. `--edit` makes the preview editable: a bar at the bottom of the page lets the user change content in place, saved to the project's files. It picks a free port, reuses an existing server for the same folder, and prints the URL. The first run may take a few seconds while `npx` fetches the package.
+   - **Manifest framework project** (a Manifest `manifest.json`): `npx mnfst-run@1.0.38 --no-open --edit`. `--edit` makes the preview editable: a bar at the bottom of the page lets the user change content in place, saved to the project's files. It picks a free port, reuses an existing server for the same folder, and prints the URL. The first run may take a few seconds while `npx` fetches the package.
    - **Another framework**: its own dev command, usually from `package.json` scripts (`npm run dev`, `npm start`, `hugo server`). Don't change its configuration.
 3. **Confirm it's up.** Wait briefly for the URL in the output. If the server fails, explain what it printed in plain terms (for example, "the port is taken by another app").
 4. **Tell the user** in one sentence: "Open <url> in your browser, or use the preview panel if there is one. Edits refresh the page." For a Manifest framework project, add: "Use the pencil in the bar at the bottom of the page to edit it directly."
