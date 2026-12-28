@@ -1,6 +1,6 @@
 ---
 name: manifest-deploy
-description: "Only for projects published with Manifest: a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting recorded in the project's instructions file (CLAUDE.md or AGENTS.md), a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user naming Manifest. The connector being available is not enough; SKIP otherwise. Use to set up or CHANGE production hosting: Manifest hosting or the user's own host (Appwrite Sites, Netlify, Cloudflare Pages), switching between them, build/output settings, production environment variables, custom domains, or whether a Manifest site is installable as a PWA. Triggers on \"host this on my own Cloudflare/Netlify\", \"move this to GitHub\", \"switch hosting\", \"go back to Manifest hosting\", \"add a custom domain\", \"make this installable as an app\". For everyday publishing use manifest-workflow. SKIP for routine commits and content edits."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. Set up or change production hosting: Manifest or the user's own host (Netlify, Cloudflare Pages, Appwrite Sites), switching between them, build settings, production environment variables, custom domains, PWA installability: \"host this on my own Cloudflare\", \"add a custom domain\", \"make this installable\". Everyday publishing is manifest-workflow."
 ---
 
 # Choosing & wiring up production hosting
@@ -28,13 +28,13 @@ The own-host options below connect a Git repo so a team can collaborate through 
 In the Appwrite console:
 1. **Sites → Create site → Connect the GitHub repo**
 2. Set the production branch to `production`; create a second site connected to the `staging` branch for the staging URL
-3. **Important:** Appwrite Sites can't run `npx mnfst-render@0.5.76` itself (Puppeteer dependencies aren't available in the build environment). For website projects, **render locally** with `npx mnfst-render@0.5.76` and commit `/website/` to the deploy branch. Set the site's output directory to `website`. For SPAs, leave build/output blank — Appwrite serves the repo root.
+3. **Important:** Appwrite Sites can't run `npx mnfst-render@0.5.77` itself (Puppeteer dependencies aren't available in the build environment). For website projects, **render locally** with `npx mnfst-render@0.5.77` and commit `/website/` to the deploy branch. Set the site's output directory to `website`. For SPAs, leave build/output blank — Appwrite serves the repo root.
 4. Add any settings the site needs in **Site Settings → Environment variables**
 
 ### Netlify
 
 1. **New site → Import from Git → choose the repo**
-2. **Build command:** `npx mnfst-render@0.5.76` (website projects) or blank (SPA)
+2. **Build command:** `npx mnfst-render@0.5.77` (website projects) or blank (SPA)
 3. **Publish directory:** `website` (website) or `.` (SPA)
 4. Create a second site connected to the `staging` branch for the staging URL
 5. Add env vars in **Site settings → Environment variables**
@@ -53,7 +53,7 @@ Work but less natural fit. GitHub Pages can't easily do a separate staging-branc
 ## After wiring up
 
 1. **Record hosting in the instructions file.** In the Manifest project block, set `Hosting: Own host via GitHub`, and fill in the Staging URL and Production URL so `/mnfst:status`, `/mnfst:staging`, and `/mnfst:publish` route correctly and can show them. This field is authoritative — the commands obey it over any other signal.
-2. **If the host can't run `npx mnfst-render@0.5.76`** (e.g. Appwrite Sites): render locally with `npx mnfst-render@0.5.76`, commit `/website/`, then push. Add a note to the project README so the next contributor knows.
+2. **If the host can't run `npx mnfst-render@0.5.77`** (e.g. Appwrite Sites): render locally with `npx mnfst-render@0.5.77`, commit `/website/`, then push. Add a note to the project README so the next contributor knows.
 3. **Production settings.** Settings the production site needs (for example the production Appwrite project) are entered by the contributor in the host's UI; git-ignored local files never reach the host. Development-only settings stay out of production.
 4. **Custom domains** are configured at the host (Site Settings → Domains on most providers). Manifest itself doesn't care about the domain. After connecting one, update `manifest.json`'s `live_url` and the instructions file's Production URL.
 
@@ -103,7 +103,7 @@ For an app-store listing (App Store, Google Play, Microsoft Store) or a packaged
 
 ## What not to do
 
-- **Don't try to make `npx mnfst-render@0.5.76` run on Appwrite Sites.** Render locally, commit `/website/`, deploy.
+- **Don't try to make `npx mnfst-render@0.5.77` run on Appwrite Sites.** Render locally, commit `/website/`, deploy.
 - **Don't push directly to the live branch to deploy.** Promote through the publish flow in **manifest-workflow**. Direct pushes bypass the eyeball-staging step and any branch protection.
 - **Don't strip PWA fields without grepping for `$x.manifest.` first.** Hidden breakage waiting to happen — the page renders fine in dev, then OG previews go blank in production.
 - **Don't manually maintain `sitemap.xml` or `robots.txt`** — `mnfst-render` generates them from routes and the top-level `live_url` in `manifest.json`. Manual edits are overwritten on next render.

@@ -1,6 +1,6 @@
 ---
 name: manifest-native
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants their Manifest project as an app in a store or as a native app: iOS/iPadOS, Android, Mac, Windows, ChromeOS, or a desktop app. Triggers on \"make this an iOS app\", \"make this an Android app\", \"put it on the App Store\", \"Play Store\", \"Microsoft Store\", \"wrap as native\", \"package it as an app\", \"Capacitor\", \"PWABuilder\", \"TestFlight\", \"Guideline 4.2\", \"app got rejected\". Decides installable-PWA vs store packaging with the user, scaffolds Capacitor beside the web codebase, and runs the App Store review checklist. SKIP when the user only wants the site installable from the browser (home screen or dock icon, no store): that's manifest-deploy's \"PWA installability\"."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Package the project as a store or native app (iOS, Android, Mac, Windows) with Capacitor or PWABuilder, plus the App Store review checklist: \"make this an iOS app\", \"put it on the App Store\", \"app got rejected\". Installable from the browser only, with no store, is manifest-deploy."
 ---
 
 # Packaging a Manifest project as a native app
@@ -55,7 +55,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
 1. **Install the runtime, the platforms the user chose, and the build tools:**
    ```bash
    npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android @capacitor/splash-screen @capacitor/status-bar
-   npm install -D mnfst-render@0.5.76 @capacitor/assets puppeteer
+   npm install -D mnfst-render@0.5.77 @capacitor/assets puppeteer
    ```
    Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json` and `node_modules/` if the project had neither. That's expected. `mnfst-render` needs Puppeteer to prerender: in the project, or (from mnfst-render 0.5.66) one global install that serves every project on the device. If `npm ls -g puppeteer` shows it, drop `puppeteer` from the line above.
 2. **Install the plugins for the capabilities you use.** Without its plugin, a magic falls back to web behaviour (Web Share, a file input, `navigator.vibrate`, the Notification API), and `$biometric` reports unsupported:

@@ -52,6 +52,11 @@ Interactive use needs no API key. Once the plugin is installed and connected,
 ask your assistant to "get started with Manifest" and the `manifest-setup`
 skill walks through the first publish or first build.
 
+The local preview, publishing from your computer and the starter template run
+with `npx`, so they need [Node.js](https://nodejs.org) 18 or later. Without
+it, your assistant can still build the site and publish it straight from the
+conversation, and use a staging link in place of a local preview.
+
 ## In Claude
 
 ### Install

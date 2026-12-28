@@ -1,6 +1,6 @@
 ---
 name: manifest-framework
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. The framework primer and authoring rules: project types (SPA or prerendered website), where files live, routing (x-route), components, data sources ($x), theme tokens, the styling cascade, and the directive quick-reference. Load before writing or restructuring any markup, CSS, manifest.json, or data in a Manifest project, and whenever unsure of Manifest syntax."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). The framework primer: project types, file layout, routing (x-route), components, data ($x), theme tokens, the styling cascade and the directive reference. Load before writing markup, CSS, manifest.json or data in a Manifest project, or when unsure of Manifest syntax."
 ---
 
 # Manifest framework primer

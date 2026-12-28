@@ -1,6 +1,6 @@
 ---
 name: manifest-component
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to create, edit, or extract a reusable component. Triggers on \"make a reusable X\", \"create a card/banner/hero/cta component\", \"extract this into a component\", \"use the same X in multiple places\", \"make a header/footer\". Manifest components are HTML files registered in manifest.json and used as custom x-filename elements. SKIP for one-off page sections that aren't reused."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Create, edit or extract a reusable component (an HTML file registered in manifest.json, used as an x-name element): \"make a reusable card\", \"extract this into a component\", \"make a header/footer\". SKIP for one-off sections."
 ---
 
 # Creating or editing a component in Manifest

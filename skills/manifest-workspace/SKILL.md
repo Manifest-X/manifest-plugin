@@ -1,6 +1,6 @@
 ---
 name: manifest-workspace
-description: "Claude Code only, for a session opened at a PARENT folder containing several Manifest framework project subfolders (each with a Manifest manifest.json). SKIP in any other setup. Use when the preview targets the wrong project, refuses to start, or sits on \"Awaiting server\". Sets up per-project previews so any child can be previewed without port collisions. Triggers on \"previewing the wrong project\", \"it's serving the sibling site\", \"Awaiting server\", \"I opened a folder with several Manifest projects\", \"set up previews for my repos folder\". SKIP for a single-project session."
+description: "Claude Code only, when the session is opened at a parent folder holding several Manifest framework projects. Fixes previews that target the wrong project, won't start, or sit on \"Awaiting server\". SKIP for a single-project session."
 ---
 
 # Parent-workspace previews (multiple Manifest projects in one folder)

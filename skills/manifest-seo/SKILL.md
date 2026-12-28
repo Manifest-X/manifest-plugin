@@ -1,6 +1,6 @@
 ---
 name: manifest-seo
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to improve search visibility, control how a page looks when shared, set page titles, add Open Graph tags, configure the favicon, or audit per-page metadata. Triggers on \"improve SEO\", \"set the page title\", \"fix the share preview\", \"add Open Graph\", \"add a meta description\", \"make this look right when posted on Slack/iMessage\". Manifest's pattern: per-page head injection via a template element with data-head inside each routed element. SKIP for runtime UI feedback like toasts (use manifest-form)."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Search visibility and share previews: page titles, meta descriptions, Open Graph, the favicon, per-page metadata audits: \"improve SEO\", \"fix the share preview\", \"set the page title\". Per-page head tags go in a data-head template inside each routed element."
 ---
 
 # Managing SEO and per-page metadata in Manifest
@@ -91,7 +91,7 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render@0.5.76` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
+- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
 
 ### Verify
 
@@ -101,7 +101,7 @@ Without prerendering, search engines and AI crawlers see little more than the em
 
 ## Pre-publish SEO check (run before a website goes live)
 
-When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.76`),
+When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.77`),
 do a quick SEO pass on the rendered `/website` output **before pushing** —
 catching problems while they're still cheap to fix and before crawlers see
 them. With server prerendering instead, run the same checks on the live URL a few

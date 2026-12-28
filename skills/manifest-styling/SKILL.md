@@ -1,6 +1,6 @@
 ---
 name: manifest-styling
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to style a specific element or section: change a color, adjust spacing, lay things out in a row or column, center something, add a card look, make something a button. Triggers on \"make this red/branded\", \"lay these in a grid/row/column\", \"center this\", \"add a border\", \"make it look like a card\", \"add some space between these\". Reach for Manifest's pre-styled HTML, semantic classes, and theme-derived utilities, not inline styles or hardcoded colors. SKIP for project-wide brand/theme changes (use manifest-theme)."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Style one element or section with Manifest's pre-styled HTML, semantic classes and theme utilities, not inline styles or hard-coded colours: \"make this red\", \"center this\", \"make it look like a card\". Site-wide brand changes are manifest-theme."
 ---
 
 # Styling specific elements in Manifest

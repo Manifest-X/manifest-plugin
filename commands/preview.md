@@ -11,6 +11,7 @@ There is no local preview here: nothing can run on the user's computer from this
 ## With a shell
 
 1. **Already running?** If a preview server is already running for this folder, report its URL and stop.
+   For a Manifest framework project, check `node --version` first (manifest-workflow → "Node.js"). Without Node.js 18 or later, say it's needed for a local preview, point to nodejs.org, and offer the staging link from "No shell" instead.
 2. **Start the server** in the background, from the project root:
    - **Manifest framework project** (a Manifest `manifest.json`): `npx mnfst-run@1.0.38 --no-open --edit`. `--edit` makes the preview editable: a bar at the bottom of the page lets the user change content in place, saved to the project's files. It picks a free port, reuses an existing server for the same folder, and prints the URL. The first run may take a few seconds while `npx` fetches the package.
    - **Another framework**: its own dev command, usually from `package.json` scripts (`npm run dev`, `npm start`, `hugo server`). Don't change its configuration.

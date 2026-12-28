@@ -1,6 +1,6 @@
 ---
 name: manifest-workflow
-description: "Only for projects published with Manifest: a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting recorded in the project's instructions file (CLAUDE.md or AGENTS.md), a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user naming Manifest. The connector being available is not enough; SKIP otherwise. How publishing works: detecting the pipeline (Manifest hosting, own host via GitHub, or external), publishing to staging or production, promoting, publishing without a shell, and recording state in the project's instructions file. Load before any Manifest command (preview, sync, staging, publish, status) and for requests like \"put it on the web to review\", \"take it live\", \"what's live right now\"."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. How publishing works: detecting the pipeline, staging, production, promoting, publishing without a shell, recording state. Load before any Manifest command (preview, sync, staging, publish, status) and for \"put it on the web to review\", \"take it live\", \"what's live right now\"."
 ---
 
 # Manifest workflow: publishing and hosting
@@ -133,7 +133,7 @@ Rules:
   `/website` folder): no build. `source='spa'`, served from the root.
 - **Manifest framework, website** (a `prerender` block, or a `/website`
   folder): `source='render'`. With a shell, the publish command renders the
-  site itself; don't run `npx mnfst-render@0.5.76` separately unless you want to check
+  site itself; don't run `npx mnfst-render@0.5.77` separately unless you want to check
   the fresh output first (see the managed flow).
 - **Any other framework** (React/Vite, Astro, Hugo, Eleventy, plain HTML…):
   keep its framework and conventions; never convert it to Manifest unless the
@@ -163,6 +163,21 @@ Rules:
   and the project folder, where `manifest_publish` uploads the whole build.
 - If the publish command can't reach the network, fall back to
   `manifest_publish_files`.
+
+### Node.js
+
+Every `npx` command in Manifest's skills and commands (preview, publish,
+render, starter) needs Node.js 18 or later on the user's computer. Before the
+first one in a session, run `node --version`. If it's missing or older:
+
+- Say so in one sentence: "This step needs Node.js, which isn't installed on
+  your computer. You can install the LTS version from nodejs.org, then I'll
+  carry on."
+- Offer what works without it: publishing with `manifest_publish_files` (as
+  above; a larger site needs Node), an unlisted staging link instead of a
+  local preview, and server prerendering (`manifest_set_prerender`, then
+  `source='spa'`) instead of rendering locally.
+- Don't install Node yourself unless the user asks.
 
 ### The publish command
 
@@ -213,7 +228,7 @@ user what is uploaded and which folder goes online.
    build.
 3. **Check before shipping.** If functionality changed, run the
    **manifest-qa** pass. For a Manifest website, to run the **manifest-seo**
-   pre-publish check on fresh output, run `npx mnfst-render@0.5.76` first, check
+   pre-publish check on fresh output, run `npx mnfst-render@0.5.77` first, check
    `/website`, then append `--no-render` to the publish command so it doesn't
    render twice. Report issues briefly and offer to fix; don't block if the
    user says ship anyway.

@@ -1,6 +1,6 @@
 ---
 name: manifest-data
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to load, display, or edit content stored as data: CSV, JSON, YAML, or an API endpoint. Triggers on \"load data from this file\", \"show a list of products/team members\", \"pull from this API\", \"use this spreadsheet\", and edits to existing data like \"add Sarah to the team\", \"update the FAQ\". Data sources are registered in manifest.json and read via $x.sourceName in templates. For Appwrite-backed data (CRUD, realtime, auth-scoped), prefer manifest-appwrite. SKIP for hardcoded one-off content that isn't really data."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Load, show or edit content stored as data (CSV, JSON, YAML or an API, read with $x): \"show a list of products\", \"pull from this API\", \"use this spreadsheet\", \"add Sarah to the team\". Appwrite-backed data is manifest-appwrite. SKIP for hard-coded one-off content."
 ---
 
 # Working with data sources in Manifest

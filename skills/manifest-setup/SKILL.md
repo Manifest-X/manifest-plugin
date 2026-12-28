@@ -1,6 +1,6 @@
 ---
 name: manifest-setup
-description: "Getting started with Manifest. Use when the user wants to connect or sign in to Manifest, put a site online with Manifest for the first time, build a new site or app \"with Manifest\", or when a Manifest tool reports that sign-in is needed. Covers connecting the Manifest connector, the first publish of an existing project, the first build from scratch, and publishing from a chat with no shell. SKIP when Manifest is already connected and the project has published before (use manifest-workflow), and in projects unrelated to Manifest."
+description: "Getting started with Manifest: connecting or signing in, a first publish, a first build \"with Manifest\", publishing from a chat with no shell, or a Manifest tool asking for sign-in. SKIP once the project has published (use manifest-workflow) and in projects unrelated to Manifest."
 ---
 
 # Getting started with Manifest
@@ -81,6 +81,8 @@ continue." A signed-in user with no projects is the normal start.
     section 2). Scaffold the starter template with
     `npx mnfst-starter@1.6.29 --here --name '<project name>'`, using the name you
     passed to `manifest_init` (letters, digits, spaces, `.`, `_`, `-` only).
+    It needs Node.js (**manifest-workflow** → "Node.js"); without it, write
+    the starting files yourself, as in section 4, and publish them the same way.
     This runs the `mnfst-starter` package from npm and writes only the template
     files and `.gitignore`.
   Then build the first pass with **manifest-framework**, **manifest-layout**,

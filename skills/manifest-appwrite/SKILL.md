@@ -1,6 +1,6 @@
 ---
 name: manifest-appwrite
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the project uses Appwrite, or wants to, for authentication (sign-in, magic links, OAuth), cloud databases (CRUD with realtime sync), file storage, or presence (who's online). Triggers on \"let users sign in\", \"add login/signup\", \"save this to the cloud\", \"let users upload files\", \"show who's online\", \"make this multi-user\". First check whether manifest.json has an `appwrite` block: if not, treat it as first-time setup; if yes, go to the operation. SKIP for projects without Appwrite unless the user asked to add it."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Sign-in, cloud databases with realtime, file storage and presence through Appwrite: \"let users sign in\", \"save this to the cloud\", \"let users upload files\", \"show who's online\". SKIP if the project has no Appwrite and the user didn't ask to add it."
 ---
 
 # Working with Appwrite in Manifest

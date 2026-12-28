@@ -1,6 +1,6 @@
 ---
 name: manifest-performance
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when a Manifest project feels slow, laggy, or janky: a menu that takes a second to open, a list that stutters while scrolling, too many re-renders. Triggers on \"it's slow\", \"laggy\", \"janky\", \"the list stutters\", \"optimize\", \"make it faster\", \"big list\", \"hundreds of rows\". Also use proactively before writing an x-for over data of unknown size, or a getter that filters/sorts/maps on every render: reach for x-virtual or x-computed up front. SKIP for server/CDN/hosting speed questions (deploy latency, edge caching, TTFB)."
+description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). The project feels slow or janky (slow menus, stuttering lists, extra re-renders): \"it's laggy\", \"the list stutters\", \"make it faster\". Also before writing x-for over data of unknown size, or a getter that filters or sorts on every render (use x-virtual or x-computed). SKIP for hosting or CDN speed."
 ---
 
 # Performance in Manifest
