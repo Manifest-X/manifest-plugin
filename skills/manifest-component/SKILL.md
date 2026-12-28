@@ -1,6 +1,6 @@
 ---
 name: manifest-component
-description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Create, edit or extract a reusable component (an HTML file registered in manifest.json, used as an x-<filename> element): \"make a reusable card\", \"extract this into a component\", \"make a header/footer\". SKIP for one-off sections."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Create, edit or extract a reusable component (an HTML file registered in manifest.json, used as a custom x-filename element): \"make a reusable card\", \"extract this into a component\", \"make a header/footer\". SKIP for one-off sections."
 ---
 
 # Creating or editing a component in Manifest
