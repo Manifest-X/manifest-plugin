@@ -1,6 +1,6 @@
 ---
 name: manifest-styling
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Style one element or section with Manifest's pre-styled HTML, semantic classes and theme utilities, not inline styles or hard-coded colours: \"make this red\", \"center this\", \"make it look like a card\". Site-wide brand changes are manifest-theme."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Style one element or section with Manifest's pre-styled HTML, semantic classes and theme utilities, not inline styles or hard-coded colours: \"make this red\", \"center this\", \"make it look like a card\". Site-wide brand changes are manifest-theme."
 ---
 
 # Styling specific elements in Manifest

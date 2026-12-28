@@ -1,6 +1,6 @@
 ---
 name: manifest-verify
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Compare the build with a reference the user has (a design, screenshot, Figma or PDF, a site to reproduce, an earlier deployment) and close the gaps until they match: \"does this match the design\", \"check for regressions\". SKIP with no reference, as in new builds and redesigns."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Compare the build with a reference the user has (a design, screenshot, Figma or PDF, a site to reproduce, an earlier deployment) and close the gaps until they match: \"does this match the design\", \"check for regressions\". SKIP with no reference, as in new builds and redesigns."
 ---
 
 # Verifying a build against a reference

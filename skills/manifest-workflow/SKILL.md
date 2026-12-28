@@ -1,6 +1,6 @@
 ---
 name: manifest-workflow
-description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. How publishing works: detecting the pipeline, staging, production, promoting, publishing without a shell, recording state. Load before any Manifest command (preview, sync, staging, publish, status) and for \"put it on the web to review\", \"take it live\", \"what's live right now\"."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. How publishing works: detecting the pipeline, staging, production, promoting, publishing without a shell, recording state. Load before any Manifest command (preview, sync, staging, publish, status) and for \"put it on the web to review\", \"take it live\", \"what's live right now\"."
 ---
 
 # Manifest workflow: publishing and hosting

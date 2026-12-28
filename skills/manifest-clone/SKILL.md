@@ -1,6 +1,6 @@
 ---
 name: manifest-clone
-description: "Only when the result is a Manifest framework project (the user asked to rebuild with Manifest, or the project has a Manifest manifest.json or manifest.theme.css). Recreate or borrow from an existing site, page, section, content or visual style, faithfully or loosely: \"clone example.com\", \"rebuild this site in Manifest\", \"copy this layout\", \"grab the styling from this site\". SKIP for a written brief with no reference site (use manifest-page)."
+description: "Only when the result is a Manifest framework project (the user asked to rebuild with Manifest, or the project has a manifest.json registering components or data, or a manifest.theme.css). Recreate or borrow from an existing site, page, section, content or visual style, faithfully or loosely: \"clone example.com\", \"rebuild this site in Manifest\", \"import my existing site\", \"copy this layout\", \"just the colors and fonts from this site\". SKIP for a written brief with no reference site (use manifest-page)."
 ---
 
 # Recreating an existing site/page in Manifest

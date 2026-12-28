@@ -1,6 +1,6 @@
 ---
 name: manifest-page
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Add, edit, rename or remove a page (any element with x-route), including template pages that render one page per data item (/blog/my-post): \"add an about page\", \"add a blog with post pages\", \"delete the FAQ page\". SKIP for copy edits inside a page."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Add, edit, rename or remove a page (any element with x-route), including template pages that render one page per data item (/blog/my-post): \"add an about page\", \"add a blog with post pages\", \"delete the FAQ page\". SKIP for copy edits inside a page."
 ---
 
 # Adding or modifying a page in Manifest

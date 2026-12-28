@@ -1,6 +1,6 @@
 ---
 name: manifest-layout
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Build or restructure how a page is arranged (hero, grid, sidebar, card row, header and footer, dashboard shell, responsive behaviour) with minimal semantic markup: \"build a hero\", \"make this responsive\", \"two columns on desktop, one on mobile\". Styling one element is manifest-styling."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Build or restructure how a page is arranged (hero, grid, sidebar, card row, header and footer, dashboard shell, responsive behaviour) with minimal semantic markup: \"build a hero\", \"make this responsive\", \"two columns on desktop, one on mobile\". Styling one element is manifest-styling."
 ---
 
 # Building layouts in Manifest

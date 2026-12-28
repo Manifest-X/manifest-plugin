@@ -1,6 +1,6 @@
 ---
 name: manifest-data
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Load, show or edit content stored as data (CSV, JSON, YAML or an API, read with $x): \"show a list of products\", \"pull from this API\", \"use this spreadsheet\", \"add Sarah to the team\". Appwrite-backed data is manifest-appwrite. SKIP for hard-coded one-off content."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Load, show or edit content stored as data (CSV, JSON, YAML or an API, read with $x): \"show a list of products\", \"pull from this API\", \"use this spreadsheet\", \"add Sarah to the team\". Appwrite-backed data is manifest-appwrite. SKIP for hard-coded one-off content."
 ---
 
 # Working with data sources in Manifest

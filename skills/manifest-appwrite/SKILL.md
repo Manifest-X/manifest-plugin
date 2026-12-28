@@ -1,6 +1,6 @@
 ---
 name: manifest-appwrite
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Sign-in, cloud databases with realtime, file storage and presence through Appwrite: \"let users sign in\", \"save this to the cloud\", \"let users upload files\", \"show who's online\". SKIP if the project has no Appwrite and the user didn't ask to add it."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Sign-in, cloud databases with realtime, file storage and presence through Appwrite: \"let users sign in\", \"save this to the cloud\", \"let users upload files\", \"show who's online\". SKIP if the project has no Appwrite and the user didn't ask to add it."
 ---
 
 # Working with Appwrite in Manifest

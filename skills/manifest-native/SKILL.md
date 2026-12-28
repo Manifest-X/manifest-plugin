@@ -1,6 +1,6 @@
 ---
 name: manifest-native
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Package the project as a store or native app (iOS, Android, Mac, Windows) with Capacitor or PWABuilder, plus the App Store review checklist: \"make this an iOS app\", \"put it on the App Store\", \"app got rejected\". Installable from the browser only, with no store, is manifest-deploy."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Package the project as a store or native app (iOS, Android, Mac, Windows) with Capacitor or PWABuilder, plus the App Store review checklist: \"make this an iOS app\", \"put it on the App Store or Play Store\", \"TestFlight\", \"app got rejected\", \"Guideline 4.2\". Installable from the browser only, with no store, is manifest-deploy."
 ---
 
 # Packaging a Manifest project as a native app

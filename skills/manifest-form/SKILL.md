@@ -1,6 +1,6 @@
 ---
 name: manifest-form
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Add or edit a form or its controls (contact, signup, search, settings, filters), including validation styling and where entries are sent (x-submit, Manifest-hosted forms): \"add a contact form\", \"build a signup\", \"let users submit X\". Sign-in flows are manifest-appwrite. SKIP for a lone button."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Add or edit a form or its controls (contact, signup, search, settings, filters), including validation styling and where entries are sent (x-submit, Manifest-hosted forms): \"add a contact form\", \"build a signup\", \"let users submit X\". Sign-in flows are manifest-appwrite. SKIP for a lone button."
 ---
 
 # Building a form in Manifest

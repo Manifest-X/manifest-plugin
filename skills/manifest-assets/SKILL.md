@@ -1,6 +1,6 @@
 ---
 name: manifest-assets
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Add or replace images, icons, the favicon, fonts or other static media: \"add this image\", \"replace the favicon\", \"use Google Fonts\", \"swap the logo\". SKIP for icon-set icons (use x-icon=\"lucide:name\" directly)."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Add or replace images, icons, the favicon, fonts or other static media: \"add this image\", \"replace the favicon\", \"use Google Fonts\", \"swap the logo\". SKIP for icon-set icons (use x-icon=\"lucide:name\" directly)."
 ---
 
 # Working with assets in Manifest

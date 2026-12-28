@@ -1,6 +1,6 @@
 ---
 name: manifest-help
-description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. The user wants a person to build, finish or fix the project for them (done-for-you help): \"can I hire someone\", \"this is beyond me\". Sends the request, with their contact details, to the Manifest team. SKIP when they just want the assistant to keep building."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. The user wants a person to build, finish or fix the project for them (done-for-you help): \"can I hire someone\", \"this is beyond me\". Sends the request, with their contact details, to the Manifest team. SKIP when they just want the assistant to keep building."
 ---
 
 # Connecting a user to the Manifest team for a professional build

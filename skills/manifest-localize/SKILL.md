@@ -1,6 +1,6 @@
 ---
 name: manifest-localize
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Translations and multilingual content: adding a language, translating copy, adding a string, a language switcher: \"translate this to French\", \"add Spanish support\". SKIP if the project has no localization and the user isn't adding it."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Translations and multilingual content: adding a language, translating copy, adding a string, a language switcher: \"translate this to French\", \"add Spanish support\". SKIP if the project has no localization and the user isn't adding it."
 ---
 
 # Localizing content in a Manifest project

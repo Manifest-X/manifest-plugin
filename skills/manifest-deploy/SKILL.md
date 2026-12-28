@@ -1,6 +1,6 @@
 ---
 name: manifest-deploy
-description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. Set up or change production hosting: Manifest or the user's own host (Netlify, Cloudflare Pages, Appwrite Sites), switching between them, build settings, production environment variables, custom domains, PWA installability: \"host this on my own Cloudflare\", \"add a custom domain\", \"make this installable\". Everyday publishing is manifest-workflow."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. Set up or change production hosting: Manifest or the user's own host (Netlify, Cloudflare Pages, Appwrite Sites), switching between them, build settings, production environment variables, custom domains, PWA installability: \"host this on my own Cloudflare\", \"add a custom domain\", \"make this installable\". Everyday publishing is manifest-workflow."
 ---
 
 # Choosing & wiring up production hosting

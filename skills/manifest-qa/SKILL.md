@@ -1,6 +1,6 @@
 ---
 name: manifest-qa
-description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json, or the user names Manifest). The connector alone doesn't count. Check the project works before calling a feature done or publishing: drive it like a user (functionality, console and network, responsive layout, accessibility, content): \"test this\", \"does it work\", or after building a feature. SEO is manifest-seo. SKIP for a one-line copy or colour tweak."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. Check the project works before calling a feature done or publishing: drive it like a user (functionality, console and network, responsive layout, accessibility, content): \"test this\", \"does it work\", or after building a feature. SEO is manifest-seo. SKIP for a one-line copy or colour tweak."
 ---
 
 # Verifying a Manifest project works (QA)

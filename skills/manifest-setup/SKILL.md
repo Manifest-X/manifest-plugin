@@ -1,6 +1,6 @@
 ---
 name: manifest-setup
-description: "Getting started with Manifest: connecting or signing in, a first publish, a first build \"with Manifest\", publishing from a chat with no shell, or a Manifest tool asking for sign-in. SKIP once the project has published (use manifest-workflow) and in projects unrelated to Manifest."
+description: "Getting started with Manifest: connecting or signing in, a first publish, a first build \"with Manifest\", publishing from a chat with no shell, or a Manifest tool asking for sign-in. SKIP when Manifest is connected and the project has published (use manifest-workflow) and in projects unrelated to Manifest."
 ---
 
 # Getting started with Manifest

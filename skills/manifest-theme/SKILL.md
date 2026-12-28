@@ -1,6 +1,6 @@
 ---
 name: manifest-theme
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Change the overall visual style in manifest.theme.css (colours, fonts, spacing, radius, dark mode): \"change the brand color\", \"make buttons rounder\", \"use a different font\". One element is manifest-styling."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Change the overall visual style in manifest.theme.css (colours, fonts, spacing, radius, dark mode): \"change the brand color\", \"make buttons rounder\", \"use a different font\". One element is manifest-styling."
 ---
 
 # Adjusting the theme in Manifest

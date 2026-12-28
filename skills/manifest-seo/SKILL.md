@@ -1,6 +1,6 @@
 ---
 name: manifest-seo
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). Search visibility and share previews: page titles, meta descriptions, Open Graph, the favicon, per-page metadata audits: \"improve SEO\", \"fix the share preview\", \"set the page title\". Per-page head tags go in a data-head template inside each routed element."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Search visibility and share previews: page titles, meta descriptions, Open Graph, the favicon, per-page metadata audits: \"improve SEO\", \"fix the share preview\", \"set the page title\". Per-page head tags go in a data-head template inside each routed element."
 ---
 
 # Managing SEO and per-page metadata in Manifest

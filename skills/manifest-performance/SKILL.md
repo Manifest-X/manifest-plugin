@@ -1,6 +1,6 @@
 ---
 name: manifest-performance
-description: "Manifest framework projects only (a Manifest manifest.json or manifest.theme.css, or the user asked for Manifest). The project feels slow or janky (slow menus, stuttering lists, extra re-renders): \"it's laggy\", \"the list stutters\", \"make it faster\". Also before writing x-for over data of unknown size, or a getter that filters or sorts on every render (use x-virtual or x-computed). SKIP for hosting or CDN speed."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). The project feels slow or janky (slow menus, stuttering lists, extra re-renders): \"it's laggy\", \"the list stutters\", \"make it faster\". Also before writing x-for over data of unknown size, or a getter that filters or sorts on every render (use x-virtual or x-computed). SKIP for hosting or CDN speed."
 ---
 
 # Performance in Manifest
