@@ -1,7 +1,7 @@
 {
   "note": "skills/ and commands/ are generated from Manifest-MCP claude-payload/ by scripts/build-plugin.mjs. Edit them there, never here.",
   "files": {
-    "commands/preview.md": "edf283d5c3829040ec132d564b0874c3ba0ab65d48eae99428962db044499594",
+    "commands/preview.md": "43cf1332f85f3947240df9b648b0ea99e5eee05ce6bddc8e76a9b8ce772d47a8",
     "commands/publish.md": "51602fde88dc389ddaabbec646c654c961b662c500414f82007142bc115f2366",
     "commands/staging.md": "28386df76064bd1ad9806cd52b56b4eed320f75d9292a65d07c255302602f068",
     "commands/status.md": "2f6d6423bc49a01728a6bcb2ea2582a7674dff64a02ede67c7d7ee9a8c69b4ba",
@@ -29,6 +29,6 @@
     "skills/manifest-theme/SKILL.md": "2e56478a73a3e2f2984d5af7dc70c8f83abd4d9555156f6095904f61e1c3cccb",
     "skills/manifest-verify/SKILL.md": "3ba7a7a92b603b667007f0e0a9b85e92d5402eed49b94b46d982fabba3eff892",
     "skills/manifest-workflow/SKILL.md": "4da58ecb3cfe44ed6d79cc9b9e958b3ea7a605101cf6e6219b01d7af4c9269f1",
-    "skills/manifest-workspace/SKILL.md": "a024c91a421c79ec4dc6d88f06577240360a2bcd6a2f1dc35fa252f55b76f12a"
+    "skills/manifest-workspace/SKILL.md": "c913c01537b755be1d4d1c0a5ae0a8efb655f2e68b70b572e450791ffe002317"
   }
 }
