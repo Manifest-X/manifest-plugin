@@ -148,6 +148,11 @@ change something say so in their descriptions.
   only); set up payments on your own site (staging takes test payments unless
   you switch on live mode for up to 72 hours); set up an AI assistant on your
   site, which uses your own Anthropic API key.
+- **Keys and credentials:** payment-provider credentials, your Anthropic API
+  key and your Turnstile secret are never asked for in chat. The tool returns a
+  one-time link (30 minutes) to a page on `mcp.manifestx.dev` where you type
+  them; Manifest checks them with the provider, stores them encrypted, and
+  emails the project owner when they change.
 - **Access:** create a project, choose which project a chat works on, rotate a
   project key, and remove a teammate.
 
@@ -161,6 +166,7 @@ Setup and publishing (projects published with Manifest):
 - `manifest-github`: put a project on GitHub and bring teammates in.
 - `manifest-qa`: drive the site like a user and check it before publishing.
 - `manifest-help`: ask the Manifest team to build or finish a project for you.
+- `manifest-payments`: take payments, deposits, or orders on your Manifest-hosted site through your own provider (Worldpay today).
 - `manifest-workspace`: previews for a folder holding several Manifest projects (Claude Code).
 
 Authoring (projects built on the Manifest framework):
@@ -215,6 +221,10 @@ Authoring (projects built on the Manifest framework):
 - **A website you name** is fetched only when you ask the assistant to rebuild or take
   inspiration from it (`manifest-clone`).
 - **Your own host or Appwrite project**, only if you set one up.
+- **Your payment provider (Worldpay), Anthropic and Cloudflare Turnstile** are
+  contacted by Manifest's servers, not by the assistant, only if you set up site
+  payments, AI chat or Turnstile: to check the credentials you type on the
+  one-time page, and then to run checkouts, chat replies or spam checks for your site.
 
 **Commands the assistant may run** (where it has a shell on your computer,
 subject to your permission settings):
