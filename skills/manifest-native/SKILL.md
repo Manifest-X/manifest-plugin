@@ -55,7 +55,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
 1. **Install the runtime, the platforms the user chose, and the build tools:**
    ```bash
    npm install --save-exact @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/ios@8.7.2 @capacitor/android@8.7.2 @capacitor/splash-screen@8.0.3 @capacitor/status-bar@8.0.6
-   npm install -D --save-exact mnfst-render@0.5.77 @capacitor/assets@4.0.0 puppeteer@24.43.1
+   npm install -D --save-exact mnfst-render@0.5.78 @capacitor/assets@4.0.0 puppeteer@24.43.1
    ```
    Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json`, `package-lock.json`, and `node_modules/` if the project had none. That's expected. Keep `--save-exact` on every install: it records the version itself in `package.json`, not a range that a later install could move. Keep `package.json` and `package-lock.json` in git when the project uses it. `mnfst-render` needs Puppeteer to prerender, and Puppeteer downloads a Chromium browser (a few hundred megabytes) the first time: say so when you ask. If `npm ls -g puppeteer` shows a global copy, the render can use it, so drop `puppeteer@24.43.1` from the line above. For a project with `data-tailwind` on its Manifest script tag, add `tailwindcss@4.3.1 @tailwindcss/cli@4.3.1` to the second line. Without them the render prints a "tailwindcss not found" notice and carries on without building the Tailwind styles into the pages, so include them for a Tailwind project.
 

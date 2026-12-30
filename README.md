@@ -299,12 +299,12 @@ Authoring (projects built on the Manifest framework):
 **Commands the assistant may run** (where it has a shell on your computer,
 subject to your permission settings):
 
-- `npx mnfst-publish@0.1.20`: publishes the project. The assistant writes the
+- `npx mnfst-publish@0.1.21`: publishes the project. The assistant writes the
   command itself from the plugin's own template; `manifest_publish` supplies
   only a one-time upload address on `mcp.manifestx.dev`, filled in single
   quotes. The address is passed in the `MNFST_PUBLISH_UPLOAD_URL` environment
   variable: set on the same line in macOS and Linux shells, or with
-  `$env:MNFST_PUBLISH_UPLOAD_URL = '<address>'; npx mnfst-publish@0.1.20 …;
+  `$env:MNFST_PUBLISH_UPLOAD_URL = '<address>'; npx mnfst-publish@0.1.21 …;
   Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL` in Windows PowerShell, which clears
   the address afterwards. For a Manifest website it renders the pages first,
   with the exact `mnfst-render` version built into that release of
@@ -314,10 +314,10 @@ subject to your permission settings):
   always leaves out git-ignored files (except that build folder), `.env`
   files, keys and credential files, and refuses to upload anywhere but
   `mcp.manifestx.dev`.
-- `npx mnfst-starter@1.6.29`: creates a new Manifest project from the starter
+- `npx mnfst-starter@1.6.30`: creates a new Manifest project from the starter
   template, in an empty folder (it stops if same-named files exist; the assistant
   asks before adding `--force` to replace them). It runs as
-  `npx mnfst-starter@1.6.29 --here --name '<name>'`, which writes only the template
+  `npx mnfst-starter@1.6.30 --here --name '<name>'`, which writes only the template
   files and `.gitignore`.
 - `npx mnfst-run@1.0.44 --no-open --edit`: the local preview, a small web server
   for the project's folder. It listens only on your own computer (`127.0.0.1`), so
@@ -326,14 +326,14 @@ subject to your permission settings):
   you publish. When you choose to, it can also open a file in your code editor or
   show the project's folder. In an app that starts previews from its own panel,
   `--attach` is added so the panel can share a preview that's already running.
-- `npx mnfst-render@0.5.77`: pre-renders a Manifest website on your computer. It
+- `npx mnfst-render@0.5.78`: pre-renders a Manifest website on your computer. It
   needs Puppeteer, which downloads a Chromium browser. Without one the render
   stops, and the assistant tells you and offers server prerendering instead,
   which needs nothing installed. For a Tailwind project it also uses Tailwind's
-  command-line tool, which it starts as `npx --yes @tailwindcss/cli@4`. That
-  runs the copy installed in the project, at the exact version the assistant
-  installs below, and would download the newest 4.x release only in a project
-  that has `tailwindcss` installed without that tool. Without Tailwind
+  command-line tool. It runs the copy installed in the project, at the exact
+  version the assistant installs below. In a project that has `tailwindcss`
+  installed without that tool, it downloads one exact version instead, as
+  `npx --yes @tailwindcss/cli@4.3.5`. Without Tailwind
   installed at all, the render prints a notice and carries on, the pages build
   their Tailwind styles in the visitor's browser, and a publish still goes
   through. The render may print `npm i -g` install lines; the assistant doesn't

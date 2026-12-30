@@ -81,7 +81,7 @@ continue." A signed-in user with no projects is the normal start.
   - Create the project with `manifest_init` `mode: 'attach'`, record its
     **Project id** in the block, and write none of the returned files (as in
     section 2). Scaffold the starter template with
-    `npx mnfst-starter@1.6.29 --here --name '<project name>'`, using the name you
+    `npx mnfst-starter@1.6.30 --here --name '<project name>'`, using the name you
     passed to `manifest_init` (letters, digits, spaces, `.`, `_`, `-` only).
     It needs Node.js (**manifest-workflow** → "Node.js"); without it, write
     the starting files yourself, as in section 4, and publish them the same way.

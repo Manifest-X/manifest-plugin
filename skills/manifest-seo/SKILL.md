@@ -91,7 +91,7 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes). With `data-tailwind` it also uses Tailwind's command-line tool to build the styles into the pages. It uses a copy in the project, or a global one already on the device.
+- **Locally:** `npx mnfst-render@0.5.78` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes). With `data-tailwind` it also uses Tailwind's command-line tool to build the styles into the pages. It uses a copy in the project, or a global one already on the device.
   - **No browser: the render stops.** It stops with "no browser runtime found" when Puppeteer isn't installed, or with "Could not find Chrome" when Puppeteer is installed but its browser isn't. Nothing was rendered, and a publish that was rendering first published nothing. Don't install anything yet, and don't run the install lines the render prints. Tell the user what it printed and offer two choices: turn on server prerendering (above; nothing to install), or install what's missing in this project.
   - **No Tailwind tool: the render carries on.** "tailwindcss not found" is a notice, not a stop. The render finishes, the pages build their Tailwind styles in the visitor's browser as they do in the preview, and a publish that was rendering first goes through. Don't run the install lines it prints. Afterwards, tell the user the site rendered without built-in Tailwind styles, and offer the Tailwind install below so the next render builds them in. One exception: a project whose `package.json` already lists `tailwindcss` or `@tailwindcss/cli` stops with "prerender aborted", and nothing is published. Its own packages aren't installed, so once the user agrees, run `npm ci`, which installs the versions in the project's lock file, and render again. With no lock file, tell the user and let them choose.
   - Only after the user agrees to installing, run from the project root just the line that's needed. They're saved as `devDependencies`:
@@ -110,7 +110,7 @@ Without prerendering, search engines and AI crawlers see little more than the em
 
 ## Pre-publish SEO check (run before a website goes live)
 
-When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.77`),
+When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.78`),
 do a quick SEO pass on the rendered `/website` output **before pushing** —
 catching problems while they're still cheap to fix and before crawlers see
 them. With server prerendering instead, run the same checks on the live URL a few

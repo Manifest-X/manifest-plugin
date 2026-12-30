@@ -136,7 +136,7 @@ Rules:
   `/website` folder): no build. `source='spa'`, served from the root.
 - **Manifest framework, website** (a `prerender` block, or a `/website`
   folder): `source='render'`. With a shell, the publish command renders the
-  site itself; don't run `npx mnfst-render@0.5.77` separately unless you want to check
+  site itself; don't run `npx mnfst-render@0.5.78` separately unless you want to check
   the fresh output first (see the managed flow).
 - **Any other framework** (React/Vite, Astro, Hugo, Eleventy, plain HTML…):
   keep its framework and conventions; never convert it to Manifest unless the
@@ -205,14 +205,14 @@ address. Write the command yourself from this template and fill in only
 `upload_url`, in single quotes:
 
 ```
-MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>
+MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish@0.1.21 --env <staging|production> --source <spa|render>
 ```
 
 That form is for macOS, Linux, and other POSIX shells (including Git Bash and
 WSL on Windows). In Windows PowerShell, use:
 
 ```
-$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>; Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL
+$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.21 --env <staging|production> --source <spa|render>; Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL
 ```
 
 Put any extra flags before the last `;`. The `Remove-Item` part clears the
@@ -236,7 +236,7 @@ folder), `.env` files, keys and credential files, and anything listed in
 user what is uploaded and which folder goes online.
 
 **If a local render stops for a missing browser.** With `--source render`, the
-publish command renders the site first, and so does `npx mnfst-render@0.5.77`.
+publish command renders the site first, and so does `npx mnfst-render@0.5.78`.
 The publish command renders with the exact `mnfst-render` version built into
 it, or with the project's own copy when the project has one installed.
 Rendering needs a browser runtime (Puppeteer) on the user's computer. If the
@@ -275,7 +275,7 @@ then nothing was published (**manifest-seo** says what to do).
    build.
 3. **Check before shipping.** If functionality changed, run the
    **manifest-qa** pass. For a Manifest website, to run the **manifest-seo**
-   pre-publish check on fresh output, run `npx mnfst-render@0.5.77` first, check
+   pre-publish check on fresh output, run `npx mnfst-render@0.5.78` first, check
    `/website`, then append `--no-render` to the publish command so it doesn't
    render twice. Report issues briefly and offer to fix; don't block if the
    user says ship anyway.
