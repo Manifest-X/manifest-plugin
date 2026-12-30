@@ -55,9 +55,12 @@ ask your assistant to "get started with Manifest" and the `manifest-setup`
 skill walks through the first publish or first build.
 
 The local preview, publishing from your computer and the starter template run
-with `npx`, so they need [Node.js](https://nodejs.org) 18 or later. Without
-it, your assistant can still build the site and publish it straight from the
-conversation, and use a staging link in place of a local preview.
+with `npx`, so they need [Node.js](https://nodejs.org) 18 or later. Two
+optional steps need a newer one: installing Tailwind's command-line tool for
+rendering on your computer needs Node.js 20 or later, and packaging a native
+app needs Node.js 22 or later. Without Node.js, your assistant can still build
+the site and publish it straight from the conversation, and use a staging link
+in place of a local preview.
 
 ## In Claude
 
@@ -254,9 +257,9 @@ Authoring (projects built on the Manifest framework):
   Manifest id (which can be matched to the account that owns it), the editor
   version, interface language, operating system, browser type, and the kind of app
   that started the preview. Manifest also records your country, worked out from
-  the request. The message and these details are emailed to the Manifest team,
-  together with that project's name and its owner's email address when the
-  project id matches a Manifest project. Feedback is kept with no set expiry;
+  the request. The message and these details are stored by Manifest and are
+  usually also emailed to the Manifest team, together with that project's name
+  and its owner's email address when the project id matches a Manifest project. Feedback is kept with no set expiry;
   email team@manifestx.dev to have yours deleted.
 - **Google Fonts, Iconify, and jsDelivr** are contacted by the preview's editor
   when you use these tools. The font menu gets its list, samples, and the font you
@@ -301,8 +304,12 @@ subject to your permission settings):
   only a one-time upload address on `mcp.manifestx.dev`, filled in single
   quotes. The address is passed in the `MNFST_PUBLISH_UPLOAD_URL` environment
   variable: set on the same line in macOS and Linux shells, or with
-  `$env:MNFST_PUBLISH_UPLOAD_URL = '<address>'; npx mnfst-publish@0.1.20 …` in
-  Windows PowerShell. It uploads the project's files (kept with the deployment so it can be
+  `$env:MNFST_PUBLISH_UPLOAD_URL = '<address>'; npx mnfst-publish@0.1.20 …;
+  Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL` in Windows PowerShell, which clears
+  the address afterwards. For a Manifest website it renders the pages first,
+  with the exact `mnfst-render` version built into that release of
+  `mnfst-publish` (which can be one release behind the version named below),
+  or with the project's own copy when the project has one installed. It uploads the project's files (kept with the deployment so it can be
   restored) plus the build folder you set, which is what goes online. It
   always leaves out git-ignored files (except that build folder), `.env`
   files, keys and credential files, and refuses to upload anywhere but
@@ -320,15 +327,25 @@ subject to your permission settings):
   show the project's folder. In an app that starts previews from its own panel,
   `--attach` is added so the panel can share a preview that's already running.
 - `npx mnfst-render@0.5.77`: pre-renders a Manifest website on your computer. It
-  needs Puppeteer, which downloads a Chromium browser, and Tailwind's
-  command-line tool for Tailwind projects. If they're missing, the assistant
-  tells you and offers server prerendering instead, which needs nothing
-  installed.
-- `npm install -D` with exact versions (`puppeteer`, `tailwindcss`, and
-  `@tailwindcss/cli`) for local rendering, in the project only and only after you
-  agree, and `npx --no-install puppeteer browsers install chrome` if npm skipped
-  the browser download. Nothing is installed globally.
-- `npm install` with exact versions, `npx --no-install cap`, and `npx
+  needs Puppeteer, which downloads a Chromium browser. Without one the render
+  stops, and the assistant tells you and offers server prerendering instead,
+  which needs nothing installed. For a Tailwind project it also uses Tailwind's
+  command-line tool, which it starts as `npx --yes @tailwindcss/cli@4`. That
+  runs the copy installed in the project, at the exact version the assistant
+  installs below, and would download the newest 4.x release only in a project
+  that has `tailwindcss` installed without that tool. Without Tailwind
+  installed at all, the render prints a notice and carries on, the pages build
+  their Tailwind styles in the visitor's browser, and a publish still goes
+  through. The render may print `npm i -g` install lines; the assistant doesn't
+  run them.
+- `npm install -D --save-exact` with exact versions (`puppeteer`,
+  `tailwindcss`, and `@tailwindcss/cli`) for local rendering, in the project
+  only and only after you agree, and `npx --no-install puppeteer browsers
+  install chrome-headless-shell` if npm skipped the browser download.
+  `--save-exact` records the exact version in the project's `package.json`, and
+  `package-lock.json` records the exact version of everything they depend on.
+  Nothing is installed globally.
+- `npm install --save-exact` with exact versions, `npx --no-install cap`, and `npx
   --no-install @capacitor/assets` when you package a project as a native app
   (`manifest-native`): the Capacitor 8 packages, `mnfst-render`,
   `@capacitor/assets`, and Puppeteer, plus a Capacitor plugin for each device
