@@ -295,7 +295,7 @@ subject to your permission settings):
   asks before adding `--force` to replace them). It runs as
   `npx mnfst-starter@1.6.29 --here --name '<name>'`, which writes only the template
   files and `.gitignore`.
-- `npx mnfst-run@1.0.43 --no-open --edit`: the local preview, a small web server
+- `npx mnfst-run@1.0.44 --no-open --edit`: the local preview, a small web server
   for the project's folder. It listens only on your own computer (`127.0.0.1`), so
   other devices can't open it. `--edit` adds an edit bar to the page: changes you
   make there save straight to the project's files, and nothing goes online until
