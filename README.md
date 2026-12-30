@@ -276,8 +276,12 @@ Authoring (projects built on the Manifest framework):
   contacted by Manifest's servers, not by the assistant, only if you set up site
   payments, AI chat or Turnstile: to check the credentials you type on the
   one-time page, and then to run checkouts, chat replies or spam checks for your site.
-  In the local preview, a project with AI chat and an Anthropic key in its `.env`
-  sends chat messages to Anthropic straight from your computer.
+  In the local preview, a project with AI chat and an Anthropic key in its `.env`,
+  or in the environment the preview was started from, sends chat messages to
+  Anthropic straight from your computer.
+- **Addresses your project or you name** are contacted by the local preview: an
+  AI grounding address set in the project, a web address you type for an SVG in
+  the editor, and your Appwrite endpoint if the project uses one.
 
 **Commands the assistant may run** (where it has a shell on your computer,
 subject to your permission settings):

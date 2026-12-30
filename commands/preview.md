@@ -32,7 +32,7 @@ There is no local preview here: nothing can run on the user's computer from this
    - **Another framework**: its own dev command, usually from `package.json` scripts (`npm run dev`, `npm start`, `hugo server`). Don't change its configuration.
 3. **Confirm it's up.** Wait briefly for the URL in the output. If the server fails, explain what it printed in plain terms (for example, "the port is taken by another app").
 4. **Tell the user** in one sentence: "Open <url> in your browser, or use the preview panel if there is one. Edits refresh the page." For a Manifest framework project, add: "Use the pencil in the bar at the bottom of the page to edit it directly."
-5. **From now on, the user can change the files too** (Manifest framework projects). Edits made in the bar save straight to the project's files (pages, components, data, text, translations, and the theme). Read a file again right before you change it, even if you read it earlier in this conversation. Change only the part you need, and never rewrite a whole file from memory. Keep changes you find there that you didn't make.
+5. **From now on, the user can change the files too** (Manifest framework projects). Edits made in the bar save straight to the project's files (pages, components, data, text, translations, the theme, and `manifest.json`). Read a file again right before you change it, even if you read it earlier in this conversation. Change only the part you need, and never rewrite a whole file from memory. Keep changes you find there that you didn't make.
 
 ## Guardrails
 
