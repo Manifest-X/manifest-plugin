@@ -203,7 +203,9 @@ Authoring (projects built on the Manifest framework):
 - **The Manifest connector** (`mcp.manifestx.dev`) receives what each Manifest
   action needs: your Manifest account sign-in, project details, and, when you
   publish, the site files. Published sites are served from `*.manifestx.ai` or
-  your own domain.
+  your own domain. It also keeps daily counts of which Manifest tools were
+  used, by hashed account, assistant app and tool, and never anything from
+  your projects or conversations.
 - **The Manifest team** receives a request only when you ask for a person to
   build or finish your project (`manifest-help`): the project summary, what you
   want done, budget and timeline if you give them, and your name and contact
@@ -214,7 +216,8 @@ Authoring (projects built on the Manifest framework):
 - **Manifest's API** (`api.manifestx.dev`) receives anonymous usage stats from
   the local preview's editor: daily counts of which editor tools were used, with
   the editor version, interface language, operating system and browser type,
-  under a random id made fresh each day. Never your pages, text or files. Turn
+  under a random id made on your computer and not linked to your account.
+  Never your pages, text or files. Turn
   it off with **Share anonymous usage stats** in the editor's menu, or set
   `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0`. Feedback you send from the
   editor's menu goes there too, with the email address you add, if any.
