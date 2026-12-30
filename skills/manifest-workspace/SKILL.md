@@ -71,7 +71,9 @@ Two facts that make this clean:
      watches another. Keep the port only in the config's `"port"` field (as the
      preferred), not as a runtimeArgs flag.
 
-4. **Tell the user how to pick.** In the preview panel they choose which config
+4. **Tell the user what you wrote and how to pick.** Say in one short sentence
+   which file you added preview entries to, for example: "I added a preview
+   entry for each project to `.claude/launch.json`." In the preview panel they choose which config
    (project) to run. If the panel won't let them choose among configs, the
    simplest path is to **open the session directly in the child repo** —
    its own `.claude/launch.json` is then unambiguous.

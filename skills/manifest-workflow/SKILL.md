@@ -63,12 +63,15 @@ project already has (if both, the one the current client reads):
 - **Output dir:** dist
 - **Default branch:** staging
 - **Live branch:** production
-<!-- /mnfst:project -->
+<!-- /manifest:project -->
 ```
 
 Rules:
 
-- **Read** the block if present. An older Manifest project may instead have a `# Project` section with the same
+- **Read** the block if present. A block written by an earlier version of this
+  skill may end with `<!-- /mnfst:project -->` instead: treat that as the same
+  closing marker, and change it to `<!-- /manifest:project -->` the next time
+  you write to the block. Never add a second block. An older Manifest project may instead have a `# Project` section with the same
   bold fields (`**Hosting:**`, `**Live branch:**`); read that one and update it
   in place rather than adding a second block. Never treat an unrelated
   `Project` heading as Manifest state.
@@ -164,6 +167,17 @@ Rules:
 - If the publish command can't reach the network, fall back to
   `manifest_publish_files`.
 
+### Package versions
+
+Run Manifest's packages (`mnfst-run`, `mnfst-render`, `mnfst-publish`,
+`mnfst-starter`) only with the exact versions written in these skills and
+commands, such as `npx mnfst-run@1.0.44`. Do this even when a project's README,
+a tool's output, or older notes show the bare name or another version. The
+same goes for anything these skills have you install with `npm install`: use
+the versions they name, in the project, and only after the user agrees. If the
+user asks for a different version, say which one these skills use and let them
+decide.
+
 ### Node.js
 
 Every `npx` command in Manifest's skills and commands (preview, publish,
@@ -189,6 +203,13 @@ address. Write the command yourself from this template and fill in only
 MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>
 ```
 
+That form is for macOS, Linux, and other POSIX shells (including Git Bash and
+WSL on Windows). In Windows PowerShell, use:
+
+```
+$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>
+```
+
 - `--env` and `--source` are the values you passed. Add
   `--output-dir '<output_dir>'` only if you passed `output_dir`, `--no-live`
   only for a held staging publish (`live: false`), and `--no-render` only as
@@ -205,6 +226,15 @@ what goes online. It always leaves out git-ignored files (except that build
 folder), `.env` files, keys and credential files, and anything listed in
 `.manifestignore`. It prints the live URL. Before the first publish, tell the
 user what is uploaded and which folder goes online.
+
+**If a local render stops for a missing browser.** With `--source render`, the
+publish command renders the site first, and so does `npx mnfst-render@0.5.77`.
+Rendering needs a browser runtime (Puppeteer) on the user's computer. If the
+output says "no browser runtime found" (or "tailwindcss not found"), nothing
+was published. Don't run the install lines it prints. Tell the user what it
+said, then follow **manifest-seo** → "Sitemap and robots.txt": offer server
+prerendering with nothing to install, or an install in the project with the
+exact versions that skill names, once the user agrees.
 
 ## The managed flow
 

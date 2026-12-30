@@ -44,6 +44,7 @@ Optional commit message from the user: $ARGUMENTS (if present, use it verbatim i
 
 - Not on the default branch.
 - `mnfst-render` or the project's build fails: don't commit or publish.
+- A local render (from `mnfst-render` or the publish command) stops because no browser runtime is installed: nothing was published. Don't install anything on your own and don't run the install lines it prints. Tell the user what it printed, then offer the two choices in manifest-workflow → "If a local render stops for a missing browser".
 - Staged files that look like secrets (`.env`, `*.key`, `*.pem`, `credentials*`): stop and warn.
 - Merge conflict during auto-sync: hand off to `/mnfst:sync`.
 - Unexpected git state (detached HEAD, merge or rebase in progress, wrong remote): stop and explain.

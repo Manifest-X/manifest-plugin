@@ -91,7 +91,15 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
+- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes) and, with `data-tailwind`, Tailwind's command-line tool. It uses a copy in the project, or a global one already on the device.
+  - If the render stops with "no browser runtime found" or "tailwindcss not found", don't install anything yet, and don't run the install lines the render prints. Tell the user what it printed and offer two choices: turn on server prerendering (above; nothing to install), or install the missing tools in this project.
+  - Only after the user agrees to installing, run from the project root just the line that's needed. They're saved as `devDependencies`:
+    ```bash
+    npm install -D puppeteer@24.43.1
+    npm install -D tailwindcss@4.3.1 @tailwindcss/cli@4.3.1
+    ```
+    Use these exact versions and never a global (`-g`) install. This creates `package.json` and `node_modules/` if the project had neither: add `node_modules/` to `.gitignore`, and on Manifest hosting add `/package.json` and `/package-lock.json` to `.manifestignore`. Tell the user which files you added.
+  - If the render still finds no browser, npm skipped Puppeteer's download step: run `npx --no-install puppeteer browsers install chrome` (the project's own copy), then render again.
 
 ### Verify
 
