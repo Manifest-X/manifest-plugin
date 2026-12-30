@@ -10,6 +10,8 @@ localization, and performance.
 What you can ask your assistant to do:
 
 - Build a new site or app and share a preview link
+- Edit the page yourself in the local preview (projects built on the Manifest
+  framework)
 - Publish live to the web or prepare it for app stores
 - Connect your own domain, with HTTPS set up automatically
 - See how many people visited, which pages they read, and where they came from
@@ -88,6 +90,22 @@ shell, Claude builds in its code sandbox and sends the files in the publish
 call; larger projects need the Code tab in the Claude desktop app, or Claude
 Code.
 
+## In other apps
+
+The same skills and connector work in other AI apps that support plugins. After
+you add the plugin, connect Manifest and sign in:
+
+- **ChatGPT:** open **Settings > Plugins**, select **Manifest**, then
+  **Connect**.
+- **Codex:** open **Settings > MCP servers**, then **Authenticate** next to
+  Manifest.
+- **Grok Build:** open **Customize**, filter by **MCPs**, then **Authenticate**
+  next to Manifest.
+
+Each opens the same browser sign-in, where you can create a Manifest account if
+you don't have one. The commands also work in plain language ("start a
+preview", "take it live").
+
 ## What Manifest hosts
 
 Manifest hosts projects that run in the browser: static sites and single-page
@@ -123,8 +141,11 @@ and nowhere else. Results carry no affiliate links.
   analytics, badge removal), the result says so and, where the app allows
   checkout, names the upgrade tool. Asking about plans returns what Pro adds.
   The publish tools' descriptions mention the free-plan badge.
-- **In skills:** `manifest-setup` mentions the badge, and that Pro removes it,
-  on a project's first publish. `manifest-help` offers a build by the Manifest
+- **In the local preview's editor:** for a project on the free plan, the
+  preview shows the same badge, and the editor's menu has an **Upgrade to Pro**
+  link. The menu and help also link to the Manifest docs and website.
+- **In skills:** `manifest-setup` mentions the badge on a project's first
+  publish. `manifest-help` offers a build by the Manifest
   team, a paid service, only when you ask for a person to build or finish your
   project.
 
@@ -147,7 +168,9 @@ change something say so in their descriptions.
 - **Payments:** start a Manifest Pro checkout or open billing (project owner
   only); set up payments on your own site (staging takes test payments unless
   you switch on live mode for up to 72 hours); set up an AI assistant on your
-  site, which uses your own Anthropic API key.
+  site, which uses your own Anthropic API key. The assistant never makes,
+  approves, or refunds a payment: your buyers pay on your payment provider's own
+  page, and refunds are made in the provider's dashboard.
 - **Keys and credentials:** payment-provider credentials, your Anthropic API
   key and your Turnstile secret are never asked for in chat. The tool returns a
   one-time link (30 minutes) to a page on `mcp.manifestx.dev` where you type
@@ -190,7 +213,9 @@ Authoring (projects built on the Manifest framework):
 
 ## Commands
 
-- `/mnfst:preview`: start a local preview (in chat, offers a staging link instead).
+- `/mnfst:preview`: start a local preview, where you can also edit the page
+  yourself if the project is built on the Manifest framework (in chat, offers a
+  staging link instead).
 - `/mnfst:sync`: pull teammates' latest changes from GitHub.
 - `/mnfst:staging`: put your work on a reviewable staging link.
 - `/mnfst:publish`: take it live.
@@ -214,13 +239,29 @@ Authoring (projects built on the Manifest framework):
   Manifest project (`manifest_invite`, part of Manifest Pro), so Manifest can
   email them a link to join.
 - **Manifest's API** (`api.manifestx.dev`) receives anonymous usage stats from
-  the local preview's editor: daily counts of which editor tools were used, with
-  the editor version, interface language, operating system and browser type,
-  under a random id made on your computer and not linked to your account.
-  Never your pages, text or files. Turn
-  it off with **Share anonymous usage stats** in the editor's menu, or set
-  `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0`. Feedback you send from the
-  editor's menu goes there too, with the email address you add, if any.
+  the local preview's editor. They're on unless you turn them off, and go out at
+  most once a day: counts of which editor tools were used, minutes of use, number
+  of sessions, the editor version, interface language, operating system, browser
+  type, and the kind of app that started the preview (such as Claude Code, Codex,
+  Cursor, or a terminal). They carry a random id made on your computer and not
+  linked to your account, and Manifest works out your country from the request.
+  They're deleted after 24 months, and never include your pages, text, or files.
+  Turn them off with **Share anonymous usage stats** in the editor's menu, or set
+  `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0`. They're also off in automated
+  builds (CI).
+- **Feedback you send** from the editor's menu goes to Manifest's API too. It
+  includes your message, the email address you add (if any), the project's
+  Manifest id (which can be matched to the account that owns it), the editor
+  version, interface language, operating system, browser type, and the kind of app
+  that started the preview.
+- **Google Fonts, Iconify, and jsDelivr** are contacted by the preview's editor
+  when you use these tools. The font menu gets its list, samples, and the font you
+  choose from Google Fonts (`fonts.google.com`, `fonts.googleapis.com`, and
+  `fonts.gstatic.com`). Choosing or showing an icon sends your search words or the
+  icon's name to Iconify (`api.iconify.design`). The emoji list comes from jsDelivr
+  (`cdn.jsdelivr.net`).
+- **Your own published site.** For a project hosted by Manifest, the preview's
+  editor loads its staging or live address to see which plan it's on.
 - **npm** serves the Manifest command-line packages below when the assistant runs them
   with `npx` (Manifest's own packages, source at https://github.com/Manifest-X/Manifest),
   and the Capacitor packages if you package a native app.
@@ -252,8 +293,14 @@ subject to your permission settings):
   asks before adding `--force` to replace them). It runs as
   `npx mnfst-starter@1.6.29 --here --name '<name>'`, which writes only the template
   files and `.gitignore`.
-- `npx mnfst-run@1.0.38`: local preview server.
-- `npx mnfst-render@0.5.76`: pre-renders a Manifest website.
+- `npx mnfst-run@1.0.43 --no-open --edit`: the local preview, a small web server
+  for the project's folder. It listens only on your own computer (`127.0.0.1`), so
+  other devices can't open it. `--edit` adds an edit bar to the page: changes you
+  make there save straight to the project's files, and nothing goes online until
+  you publish. When you choose to, it can also open a file in your code editor or
+  show the project's folder. In an app that starts previews from its own panel,
+  `--attach` is added so the panel can share a preview that's already running.
+- `npx mnfst-render@0.5.77`: pre-renders a Manifest website.
 - `npm install`, `npx --no-install cap`, and `npx --no-install
   @capacitor/assets` when you package a project as a native app
   (`manifest-native`). The assistant lists the packages and asks before installing
@@ -280,16 +327,27 @@ subject to your permission settings):
   and permission edits to `AndroidManifest.xml`; generated icons and splash
   screens; `.gitignore` lines (`node_modules/`, `.app-www*`); and
   `.manifestignore` lines that keep the native files off the published site;
-- in Claude Code, `.claude/launch.json` preview settings in a folder holding several Manifest
-  projects, and in each child project's own `.claude/launch.json`
-  (`manifest-workspace`);
+- in Claude Code, preview settings in the project's `.claude/launch.json`, or, in a
+  folder holding several Manifest projects, in that folder's and each project's
+  own `.claude/launch.json` (`manifest-workspace`);
 - never a new `.env` or `.mcp.json`: the plugin provides the connector, and
   publishing through it needs no key. With your OK, the assistant removes a
   leftover Manifest entry from an existing `.mcp.json`. Headless or CI publishing is set up by
   you, outside the plugin, with a project key kept in your CI's secret settings:
   https://manifestx.dev/docs/api/reference/authentication.
 
-The plugin itself stores nothing elsewhere.
+Edits you make with the preview's edit bar save to the site's own files: pages,
+components, data, text, translations, and the theme, plus any images and fonts you
+add.
+
+The plugin itself stores nothing elsewhere. The preview keeps two things outside
+your project:
+
+- a settings file, `~/.config/manifest/editor.json` (`manifest\editor.json` in your
+  `AppData\Roaming` folder on Windows), with your usage stats choice, the random
+  id, and any counts not sent yet;
+- a folder in your computer's temporary files, with a note of which previews are
+  running and a copy of the Google Fonts list.
 
 - Privacy policy: https://manifestx.dev/legal/privacy
 - Terms: https://manifestx.dev/legal/terms
