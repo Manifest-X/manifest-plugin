@@ -239,9 +239,9 @@ Authoring (projects built on the Manifest framework):
   Manifest project (`manifest_invite`, part of Manifest Pro), so Manifest can
   email them a link to join.
 - **Manifest's API** (`api.manifestx.dev`) receives anonymous usage stats from
-  the local preview's editor. They're on unless you turn them off, and go out at
-  most once a day: counts of which editor tools were used, minutes of use, number
-  of sessions, the editor version, interface language, operating system, browser
+  the local preview's editor. They're on unless you turn them off, and go out as
+  one summary for each day you use it, sent after that day ends: counts of which
+  editor tools were used, minutes of use, number of sessions, the editor version, interface language, operating system, browser
   type, and the kind of app that started the preview (such as Claude Code, Codex,
   Cursor, or a terminal). They carry a random id made on your computer and not
   linked to your account, and Manifest works out your country from the request.
@@ -276,6 +276,8 @@ Authoring (projects built on the Manifest framework):
   contacted by Manifest's servers, not by the assistant, only if you set up site
   payments, AI chat or Turnstile: to check the credentials you type on the
   one-time page, and then to run checkouts, chat replies or spam checks for your site.
+  In the local preview, a project with AI chat and an Anthropic key in its `.env`
+  sends chat messages to Anthropic straight from your computer.
 
 **Commands the assistant may run** (where it has a shell on your computer,
 subject to your permission settings):
