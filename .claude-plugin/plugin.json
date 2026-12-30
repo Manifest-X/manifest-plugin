@@ -1,7 +1,7 @@
 {
   "name": "mnfst",
   "displayName": "Manifest X",
-  "version": "0.1.14",
+  "version": "0.1.15",
   "description": "Publish websites and apps you build with Claude. Includes free hosting, custom domains, preview links, and analytics.",
   "author": {
     "name": "MNFST OÜ",
@@ -11,6 +11,7 @@
   "homepage": "https://manifestx.dev/docs/ai",
   "repository": "https://github.com/Manifest-X/manifest-plugin",
   "license": "MIT",
+  "privacyPolicyUrl": "https://manifestx.dev/legal/privacy",
   "keywords": [
     "hosting",
     "publishing",
