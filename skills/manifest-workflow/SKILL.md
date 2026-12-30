@@ -230,9 +230,10 @@ address so a later command in that window doesn't reuse it.
 
 `mnfst-publish` uploads the project's files (kept with the deployment so it
 can be restored), plus the build folder named by `--output-dir`, which is
-what goes online. It always leaves out git-ignored files (except that build
-folder), `.env` files, keys and credential files, and anything listed in
-`.manifestignore`. It prints the live URL. Before the first publish, tell the
+what goes online. It always leaves out `.env` files, keys and credential files, and anything
+listed in `.manifestignore`. In a git repository it also leaves out
+git-ignored files (except that build folder); a folder that isn't a git
+repository has no such filter, so list private files in `.manifestignore`. It prints the live URL. Before the first publish, tell the
 user what is uploaded and which folder goes online.
 
 **If a local render stops for a missing browser.** With `--source render`, the
@@ -246,8 +247,8 @@ Tell the user what it said, then follow **manifest-seo** → "Sitemap and
 robots.txt": offer server prerendering with nothing to install, or an install
 in the project with the exact versions that skill names, once the user agrees.
 
-A "tailwindcss not found" notice is different: the render carries on, the
-pages build their Tailwind styles in the visitor's browser, and the publish
+A "tailwindcss not found" notice is different: the render carries on with
+the styles each page used when it was rendered built in, and the publish
 goes through. Don't run the install lines it prints. Tell the user afterwards
 and offer the project install from **manifest-seo**. Only a project whose
 `package.json` already lists Tailwind stops, with "prerender aborted", and

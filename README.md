@@ -311,9 +311,12 @@ subject to your permission settings):
   `mnfst-publish` (which can be one release behind the version named below),
   or with the project's own copy when the project has one installed. It uploads the project's files (kept with the deployment so it can be
   restored) plus the build folder you set, which is what goes online. It
-  always leaves out git-ignored files (except that build folder), `.env`
-  files, keys and credential files, and refuses to upload anywhere but
-  `mcp.manifestx.dev`.
+  always leaves out `.env` files, keys and credential files, and anything
+  listed in `.manifestignore`. In a git repository it also leaves out
+  git-ignored files (except that build folder); a folder that isn't a git
+  repository has no such filter. It uploads only over HTTPS to
+  `mcp.manifestx.dev`, or to the Manifest server named in the project's own
+  `.mcp.json` if it has one.
 - `npx mnfst-starter@1.6.30`: creates a new Manifest project from the starter
   template, in an empty folder (it stops if same-named files exist; the assistant
   asks before adding `--force` to replace them). It runs as
@@ -334,11 +337,13 @@ subject to your permission settings):
   version the assistant installs below. In a project that has `tailwindcss`
   installed without that tool, it downloads one exact version instead, as
   `npx --yes @tailwindcss/cli@4.3.5`. Without Tailwind
-  installed at all, the render prints a notice and carries on, the pages build
-  their Tailwind styles in the visitor's browser, and a publish still goes
+  installed at all, the render prints a notice and carries on with the
+  styles each page used when it was rendered built in, and a publish still goes
   through. The render may print `npm i -g` install lines; the assistant doesn't
   run them.
-- `npm install -D --save-exact` with exact versions (`puppeteer`,
+- `npm ci`, which installs exactly what the project's own lock file lists,
+  when the project already declares what it needs. Otherwise
+  `npm install -D --save-exact` with exact versions (`puppeteer`,
   `tailwindcss`, and `@tailwindcss/cli`) for local rendering, in the project
   only and only after you agree, and `npx --no-install puppeteer browsers
   install chrome-headless-shell` if npm skipped the browser download.
