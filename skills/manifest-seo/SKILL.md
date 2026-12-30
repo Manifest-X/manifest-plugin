@@ -1,6 +1,6 @@
 ---
 name: manifest-seo
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to improve search visibility, control how a page looks when shared, set page titles, add Open Graph tags, configure the favicon, or audit per-page metadata. Triggers on \"improve SEO\", \"set the page title\", \"fix the share preview\", \"add Open Graph\", \"add a meta description\", \"make this look right when posted on Slack/iMessage\". Manifest's pattern: per-page head injection via a template element with data-head inside each routed element. SKIP for runtime UI feedback like toasts (use manifest-form)."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Search visibility and share previews: page titles, meta descriptions, Open Graph, the favicon, per-page metadata audits: \"improve SEO\", \"fix the share preview\", \"set the page title\". Per-page head tags go in a data-head template inside each routed element."
 ---
 
 # Managing SEO and per-page metadata in Manifest
@@ -91,7 +91,16 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer and, with `data-tailwind`, Tailwind. If other projects on this device already use them, one global install serves all of them (`npm i -g puppeteer tailwindcss @tailwindcss/cli`) instead of installing into each project.
+- **Locally:** `npx mnfst-render@0.5.78` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes). With `data-tailwind` it also uses Tailwind's command-line tool to build the styles into the pages. It uses a copy in the project, or a global one already on the device.
+  - **No browser: the render stops.** It stops with "no browser runtime found" when Puppeteer isn't installed, or with "Could not find Chrome" when Puppeteer is installed but its browser isn't. Nothing was rendered, and a publish that was rendering first published nothing. Don't install anything yet, and don't run the install lines the render prints. Tell the user what it printed and offer two choices: turn on server prerendering (above; nothing to install), or install what's missing in this project.
+  - **No Tailwind tool: the render carries on.** "tailwindcss not found" is a notice, not a stop. The render finishes, the pages carry the Tailwind styles they used when they were rendered, and a publish that was rendering first goes through. Don't run the install lines it prints. Afterwards, tell the user the site rendered without built-in Tailwind styles, and offer the Tailwind install below so the next render builds them in. One exception: a project whose `package.json` already lists `tailwindcss` or `@tailwindcss/cli` stops with "prerender aborted", and nothing is published. Its own packages aren't installed, so once the user agrees, run `npm ci`, which installs the versions in the project's lock file, and render again. With no lock file, tell the user and let them choose.
+  - Only after the user agrees to installing, run from the project root just the line that's needed. They're saved as `devDependencies`:
+    ```bash
+    npm install -D --save-exact puppeteer@24.43.1
+    npm install -D --save-exact tailwindcss@4.3.1 @tailwindcss/cli@4.3.1
+    ```
+    Use these exact versions, keep `--save-exact` so `package.json` records the version itself and not a range, and never use a global (`-g`) install. The Tailwind line needs Node.js 20 or later. This creates `package.json`, `package-lock.json`, and `node_modules/` if the project had none: add `node_modules/` to `.gitignore`, keep `package.json` and `package-lock.json` in git when the project uses it, and on Manifest hosting add `/package.json` and `/package-lock.json` to `.manifestignore`. Tell the user which files you added.
+  - If the render then stops with "Could not find Chrome", npm skipped Puppeteer's download step: run `npx --no-install puppeteer browsers install chrome-headless-shell` (the project's own copy of Puppeteer), then render again.
 
 ### Verify
 
@@ -101,7 +110,7 @@ Without prerendering, search engines and AI crawlers see little more than the em
 
 ## Pre-publish SEO check (run before a website goes live)
 
-When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render`),
+When `/mnfst:staging` or `/mnfst:publish` renders a **website** project (`npx mnfst-render@0.5.78`),
 do a quick SEO pass on the rendered `/website` output **before pushing** —
 catching problems while they're still cheap to fix and before crawlers see
 them. With server prerendering instead, run the same checks on the live URL a few

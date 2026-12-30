@@ -1,6 +1,6 @@
 ---
 name: manifest-page
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to add, edit, rename, or remove a page, including template pages (one routed element rendering different content per URL slug from a data source, e.g. /blog/my-post, /team/jane). Triggers on \"add a page\", \"create an about page\", \"make a /pricing page\", \"add a blog with post pages\", \"make a team-member detail page\", \"rename the about page\", \"delete the FAQ page\". Pages are any element with an x-route attribute. SKIP for one-off copy edits inside an existing page."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Add, edit, rename or remove a page (any element with x-route), including template pages that render one page per data item (/blog/my-post): \"add an about page\", \"add a blog with post pages\", \"delete the FAQ page\". SKIP for copy edits inside a page."
 ---
 
 # Adding or modifying a page in Manifest

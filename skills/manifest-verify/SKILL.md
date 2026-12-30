@@ -1,6 +1,6 @@
 ---
 name: manifest-verify
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Check a Manifest build against a REFERENCE the user already has, and close the gaps (layout, styling, content), iterating until they match. Runs ONLY when a reference exists: a supplied design (mockup, screenshot, Figma/PDF, or a site to reproduce), a named prior deployment, or an explicit regression check. Triggers on \"does this match the design\", \"compare to the screenshot\", \"make it match the design\", \"check for regressions\", \"did my change break the layout\", \"compare against the live version\". SKIP for new projects, first builds, and intentional redesigns: with no reference, the USER decides what's correct."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Compare the build with a reference the user has (a design, screenshot, Figma or PDF, a site to reproduce, an earlier deployment) and close the gaps until they match: \"does this match the design\", \"check for regressions\". SKIP with no reference, as in new builds and redesigns."
 ---
 
 # Verifying a build against a reference
@@ -56,7 +56,7 @@ answer "did this change break something".
 
 1. `manifest_deployments` — list the versions, each with its `deployment_id`, when
    it was published, and which is currently live. Pick the last-known-good one.
-2. `manifest_export` with that `deployment_id` returns a one-time download link
+2. `manifest_export` with that `deployment_id` returns a download link (valid 7 days)
    for that exact version's files (it works on retained superseded deployments,
    not just the live one). Give the user the link to open in their browser;
    don't fetch it yourself. Once they've unzipped it somewhere, open that copy in

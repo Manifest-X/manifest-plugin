@@ -1,6 +1,6 @@
 ---
 name: manifest-form
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to add or edit a form or form control: contact form, signup, settings panel, search box, filter bar, any inputs, selects, checkboxes, switches or buttons the user fills out. Triggers on \"add a contact form\", \"build a signup\", \"make a search box\", \"add a settings panel\", \"let users submit X\". Manifest CSS styles native form HTML; covers markup, layout, utilities, validation styling and, only for forms that send entries somewhere, where they send (x-submit, Manifest-hosted forms). For sign-in/auth flows, use manifest-appwrite. SKIP for a lone button that isn't part of a form."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Add or edit a form or its controls (contact, signup, search, settings, filters), including validation styling and where entries are sent (x-submit, Manifest-hosted forms): \"add a contact form\", \"build a signup\", \"let users submit X\". Sign-in flows are manifest-appwrite. SKIP for a lone button."
 ---
 
 # Building a form in Manifest

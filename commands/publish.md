@@ -1,5 +1,5 @@
 ---
-description: "Manifest: take a project published with Manifest live. Promotes the reviewed staging build, publishes straight to production, or promotes the staging branch to the live branch on the project's own host. Runs end to end once the user asks to go live."
+description: "Manifest: take a project published with Manifest live, by promoting the reviewed staging build, publishing to production, or promoting the staging branch on the project's own host. Runs end to end once the user asks to go live."
 disable-model-invocation: true
 ---
 

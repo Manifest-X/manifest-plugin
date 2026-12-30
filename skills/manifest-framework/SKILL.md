@@ -1,6 +1,6 @@
 ---
 name: manifest-framework
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. The framework primer and authoring rules: project types (SPA or prerendered website), where files live, routing (x-route), components, data sources ($x), theme tokens, the styling cascade, and the directive quick-reference. Load before writing or restructuring any markup, CSS, manifest.json, or data in a Manifest project, and whenever unsure of Manifest syntax."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). The framework primer: project types, file layout, routing (x-route), components, data ($x), theme tokens, the styling cascade and the directive reference. Load before writing markup, CSS, manifest.json or data in a Manifest project, or when unsure of Manifest syntax."
 ---
 
 # Manifest framework primer
@@ -90,6 +90,7 @@ For client-side state persistence (e.g. game saves, draft form state), Alpine ha
 
 - **Before any UI work, design first and load the design skills.** For a page, section, layout, or reusable component, load `manifest-layout` + `manifest-styling` (and `manifest-component` if extracting) and decide the semantic structure *before* writing markup. Enforce the styling cascade at authoring time, not at QA: idiom violations found after the user approves the look are too late.
 - **Edit source files, not generated output in `/website/`.**
+- **Read a file again right before you change it.** The user can edit the page in the local preview, and those edits save straight to the project's files (pages, components, data, text, translations, the theme, and `manifest.json`). What you read earlier in the conversation may be out of date. Change only the part you need, never rewrite a whole file from memory, and keep changes you find there that you didn't make.
 - **Use theme variables, not hardcoded colors or fonts.** If the right variable doesn't exist, add one to `manifest.theme.css` rather than inlining.
 - **Update `manifest.json` when you add a component or data source**, otherwise it won't load.
 - **Use semantic HTML.** `<button>` for buttons (not `<div onclick>`); label-input nesting for forms (`<label>Name<input></label>`); `alt` on every `<img>`; one `<h1>` per page. Manifest's pre-styling and accessibility behaviour assume semantic markup.

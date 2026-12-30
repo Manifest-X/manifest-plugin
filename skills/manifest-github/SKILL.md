@@ -1,6 +1,6 @@
 ---
 name: manifest-github
-description: "Only for projects published with Manifest: a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting recorded in the project's instructions file (CLAUDE.md or AGENTS.md), a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user naming Manifest. The connector being available is not enough; SKIP otherwise. Use for the one-time GitHub setup of such a project, or to bring a teammate onto one: no git remote yet, or the user wants to back up, collaborate, or hand the project over. Triggers on \"set up GitHub\", \"back this up\", \"put this on GitHub\", \"add a teammate\", \"let X work on this with me\", \"join the project\", \"I don't know git\". SKIP if a GitHub remote already exists and the user only wants to commit or sync."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. One-time GitHub setup, or bringing a teammate onto the project: \"put this on GitHub\", \"back this up\", \"add a teammate\", \"I don't know git\". SKIP if a GitHub remote exists and the user only wants to commit or sync."
 ---
 
 # Setting up GitHub for a Manifest project

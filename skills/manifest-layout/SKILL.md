@@ -1,6 +1,6 @@
 ---
 name: manifest-layout
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants to build or restructure the arrangement of elements on a page: a hero section, feature grid, sidebar layout, card row, header/footer structure, dashboard shell, anything responsive. Triggers on \"build a hero/grid/sidebar/dashboard\", \"lay these out\", \"make this responsive\", \"add a sidebar\", \"two columns on desktop, one on mobile\". Manifest's CSS rewards minimal markup on semantic HTML; this skill enforces that. SKIP for styling a single existing element (use manifest-styling)."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Build or restructure how a page is arranged (hero, grid, sidebar, card row, header and footer, dashboard shell, responsive behaviour) with minimal semantic markup: \"build a hero\", \"make this responsive\", \"two columns on desktop, one on mobile\". Styling one element is manifest-styling."
 ---
 
 # Building layouts in Manifest

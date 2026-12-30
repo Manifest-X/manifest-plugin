@@ -1,6 +1,6 @@
 ---
 name: manifest-setup
-description: "Getting started with Manifest. Use when the user wants to connect or sign in to Manifest, put a site online with Manifest for the first time, build a new site or app \"with Manifest\", or when a Manifest tool reports that sign-in is needed. Covers connecting the Manifest connector, the first publish of an existing project, the first build from scratch, and publishing from a chat with no shell. SKIP when Manifest is already connected and the project has published before (use manifest-workflow), and in projects unrelated to Manifest."
+description: "Getting started with Manifest: connecting or signing in, a first publish, a first build \"with Manifest\", publishing from a chat with no shell, or a Manifest tool asking for sign-in. SKIP when Manifest is connected and the project has published (use manifest-workflow) and in projects unrelated to Manifest."
 ---
 
 # Getting started with Manifest
@@ -16,18 +16,22 @@ Check first: call `manifest_status` (or `manifest_list_projects`). If it
 answers, the connection works. If Manifest tools are missing or a result says
 `auth_required`:
 
-- **In Claude chat and Cowork**: open **Customize > Plugins**, select **Manifest**,
-  and connect the Manifest connector on its **Connectors** tab. A browser
-  sign-in follows; it creates a Manifest account if the user has none. On Team
-  and Enterprise plans an Owner may need to add the connector for the
-  organization first.
-- **In Claude Code**: run `/mcp`, choose the Manifest server, and authenticate.
-  The browser sign-in opens.
+- **Claude**: open **Plugins**, select **Manifest X**, then **Finish setup**
+  (or **Connect** next to Manifest). On Team and Enterprise plans an Owner may
+  need to add the plugin for the organization first.
+- **ChatGPT**: open **Settings > Plugins**, select **Manifest**, then
+  **Connect**.
+- **Codex**: open **Settings > MCP servers**, then **Authenticate** next to
+  Manifest.
+- **Grok Build**: open **Customize**, filter by **MCPs**, then
+  **Authenticate** next to Manifest.
+
+Each opens the same browser sign-in, which creates a Manifest account if the
+user has none.
 
 If Manifest answers but a skill names a Manifest tool you don't have, the app's
 tool list is stale; the feature isn't missing or gated. Ask the user to refresh
-the Manifest connector (Claude: Settings → Connectors → Manifest, or
-**Customize > Plugins > Manifest > Connectors**; Claude Code: `/mcp`), then
+the Manifest connection in the same place they connected it (see above), then
 start a new session.
 
 There are no sign-in tools and no API key to paste for interactive use. Tell the
@@ -61,11 +65,13 @@ continue." A signed-in user with no projects is the normal start.
    in the Manifest project block in the instructions file (see manifest-workflow).
 4. **Report the URL** in one line, and offer the next step: review, then "take
    it live". On the first publish, mention that sites on the free plan show a
-   small "Made with Manifest" badge, which Manifest Pro removes.
+   small "Made with Manifest" badge.
 
 ## 3. First build from scratch
 
 - **"With Manifest", or no framework named**: build on the Manifest framework.
+  If no framework was named, say so in one sentence first, and that any
+  framework that builds to static files works too.
   In a session with a shell, the project needs an **empty
   folder**: the starter stops if same-named files exist (`index.html`,
   `README.md`, `LICENSE.md`, `privacy.md`, `components/`, `assets/`). If the
@@ -75,8 +81,10 @@ continue." A signed-in user with no projects is the normal start.
   - Create the project with `manifest_init` `mode: 'attach'`, record its
     **Project id** in the block, and write none of the returned files (as in
     section 2). Scaffold the starter template with
-    `npx mnfst-starter --here --name '<project name>'`, using the name you
+    `npx mnfst-starter@1.6.30 --here --name '<project name>'`, using the name you
     passed to `manifest_init` (letters, digits, spaces, `.`, `_`, `-` only).
+    It needs Node.js (**manifest-workflow** → "Node.js"); without it, write
+    the starting files yourself, as in section 4, and publish them the same way.
     This runs the `mnfst-starter` package from npm and writes only the template
     files and `.gitignore`.
   Then build the first pass with **manifest-framework**, **manifest-layout**,

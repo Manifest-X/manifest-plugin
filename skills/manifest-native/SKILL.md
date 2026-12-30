@@ -1,6 +1,6 @@
 ---
 name: manifest-native
-description: "Manifest framework projects only: SKIP unless the project has a Manifest manifest.json (registering components or data) or a manifest.theme.css, or the user asked to build with Manifest. Use when the contributor wants their Manifest project as an app in a store or as a native app: iOS/iPadOS, Android, Mac, Windows, ChromeOS, or a desktop app. Triggers on \"make this an iOS app\", \"make this an Android app\", \"put it on the App Store\", \"Play Store\", \"Microsoft Store\", \"wrap as native\", \"package it as an app\", \"Capacitor\", \"PWABuilder\", \"TestFlight\", \"Guideline 4.2\", \"app got rejected\". Decides installable-PWA vs store packaging with the user, scaffolds Capacitor beside the web codebase, and runs the App Store review checklist. SKIP when the user only wants the site installable from the browser (home screen or dock icon, no store): that's manifest-deploy's \"PWA installability\"."
+description: "Manifest framework projects only (a manifest.json registering components or data, a manifest.theme.css, or the user asked for Manifest). Package the project as a store or native app (iOS, Android, Mac, Windows) with Capacitor or PWABuilder, plus the App Store review checklist: \"make this an iOS app\", \"put it on the App Store or Play Store\", \"TestFlight\", \"app got rejected\", \"Guideline 4.2\". Installable from the browser only, with no store, is manifest-deploy."
 ---
 
 # Packaging a Manifest project as a native app
@@ -34,7 +34,7 @@ PWABuilder can also produce an iOS package. Only offer it if the user insists, a
 | The assistant | The user |
 |---|---|
 | Writes `capacitor.config.json`, the npm scripts, and the `.gitignore` and `.manifestignore` lines | Creates and pays for the developer accounts |
-| Runs `npm install`, `npx --no-install cap add`, and `npm run app:build`, once the user agrees | Opens Xcode or Android Studio, sets the signing team or keystore, runs on a device |
+| Runs `npm install --save-exact` with the exact versions below, `npx --no-install cap add`, and `npm run app:build`, once the user agrees | Opens Xcode or Android Studio, sets the signing team or keystore, runs on a device |
 | Adds device capabilities to the markup (`$share`, `$biometric`, `$push` …) | Turns on capabilities in Xcode: Push, Associated Domains, Background Modes |
 | Edits `Info.plist` usage strings and `AndroidManifest.xml` | Creates the APNs key, and the Firebase project (`google-services.json`) for Android push |
 | Drafts the privacy-manifest entries and the review notes | Adds `PrivacyInfo.xcprivacy` to the App target, archives, uploads to TestFlight or Play, writes the store listing |
@@ -44,9 +44,9 @@ For PWABuilder, all you do is make sure the PWA is install-ready and published (
 
 ## 3. Scaffold Capacitor (iOS and Android)
 
-Run this from the project root. Node 22+ is needed (the Capacitor 8 CLI requires it), and for iOS also macOS with the latest Xcode. iOS uses Swift Package Manager by default, so CocoaPods isn't needed.
+Run this from the project root. This skill uses Capacitor 8. Its CLI needs Node.js 22 or later, so check `node --version` first, and iOS also needs macOS with a current Xcode. Capacitor 9 is newer and needs Node.js 24. Don't mix the two: every Capacitor package in a project shares one major version. iOS uses Swift Package Manager by default, so CocoaPods isn't needed.
 
-Before installing anything, list the packages for the user and ask. Installs download software onto their machine, and `cap add` / `cap sync` fetch CocoaPods or Swift packages and Gradle dependencies from the network.
+Before installing anything, list the packages and versions for the user and ask. Install only the versions written here, never a bare package name: a bare name pulls the newest release, which may be a different Capacitor major. If the project already has Capacitor packages on another version, keep its versions and tell the user instead of changing them. Installs download software onto their machine, and `cap add` / `cap sync` fetch CocoaPods or Swift packages and Gradle dependencies from the network.
 
 **Check what already exists first.** If the project has a `capacitor.config.*`, an `ios/` or an `android/` folder, it's already wrapped: merge your changes into the existing files and never overwrite or re-add them. Skip `cap add` for a platform whose folder exists.
 
@@ -54,24 +54,26 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
 
 1. **Install the runtime, the platforms the user chose, and the build tools:**
    ```bash
-   npm install @capacitor/core @capacitor/cli @capacitor/ios @capacitor/android @capacitor/splash-screen @capacitor/status-bar
-   npm install -D mnfst-render@^0.5.56 @capacitor/assets puppeteer
+   npm install --save-exact @capacitor/core@8.7.2 @capacitor/cli@8.7.2 @capacitor/ios@8.7.2 @capacitor/android@8.7.2 @capacitor/splash-screen@8.0.3 @capacitor/status-bar@8.0.6
+   npm install -D --save-exact mnfst-render@0.5.78 @capacitor/assets@4.0.0 puppeteer@24.43.1
    ```
-   Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json` and `node_modules/` if the project had neither. That's expected. `mnfst-render` needs Puppeteer to prerender: in the project, or (from mnfst-render 0.5.66) one global install that serves every project on the device. If `npm ls -g puppeteer` shows it, drop `puppeteer` from the line above.
+   Drop `@capacitor/ios` or `@capacitor/android` for a platform they don't ship. This creates `package.json`, `package-lock.json`, and `node_modules/` if the project had none. That's expected. Keep `--save-exact` on every install: it records the version itself in `package.json`, not a range that a later install could move. Keep `package.json` and `package-lock.json` in git when the project uses it. `mnfst-render` needs Puppeteer to prerender, and Puppeteer downloads a Chromium browser (a few hundred megabytes) the first time: say so when you ask. If `npm ls -g puppeteer` shows a global copy, the render can use it, so drop `puppeteer@24.43.1` from the line above. For a project with `data-tailwind` on its Manifest script tag, add `tailwindcss@4.3.1 @tailwindcss/cli@4.3.1` to the second line. Without them the render prints a "tailwindcss not found" notice and carries on without building the Tailwind styles into the pages, so include them for a Tailwind project.
+
+   Some npm versions don't run a package's install script, so the browser isn't downloaded. If `npm run app:web` then stops with "Could not find Chrome", run `npx --no-install puppeteer browsers install chrome-headless-shell` (the project's own copy of Puppeteer) and try again.
 2. **Install the plugins for the capabilities you use.** Without its plugin, a magic falls back to web behaviour (Web Share, a file input, `navigator.vibrate`, the Notification API), and `$biometric` reports unsupported:
 
-   | Magic | Install |
+   | Magic | Install with `npm install --save-exact` |
    |---|---|
-   | `$share` | `@capacitor/share` |
-   | `$haptics` | `@capacitor/haptics` |
-   | `$app`, `$links` | `@capacitor/app` |
-   | `$device.online` | `@capacitor/network` |
-   | `$camera` | `@capacitor/camera` |
-   | `$push` | `@capacitor/push-notifications` |
-   | `$secure` | `@aparajita/capacitor-secure-storage` |
-   | `$biometric` | `@aparajita/capacitor-biometric-auth` or `@capgo/capacitor-native-biometric` |
+   | `$share` | `@capacitor/share@8.0.4` |
+   | `$haptics` | `@capacitor/haptics@8.0.3` |
+   | `$app`, `$links` | `@capacitor/app@8.1.3` |
+   | `$device.online` | `@capacitor/network@8.0.2` |
+   | `$camera` | `@capacitor/camera@8.2.10` |
+   | `$push` | `@capacitor/push-notifications@8.1.4` |
+   | `$secure` | `@aparajita/capacitor-secure-storage@8.0.1` |
+   | `$biometric` | `@aparajita/capacitor-biometric-auth@10.0.0` or `@capgo/capacitor-native-biometric@8.9.3` |
 
-   The `@aparajita/*` and `@capgo/*` packages are community plugins, published by neither Manifest nor Capacitor: install one only when the user wants that capability, after naming the package to them. These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
+   For example, `npm install --save-exact @capacitor/share@8.0.4`. The `@aparajita/*` and `@capgo/*` packages are community plugins, published by neither Manifest nor Capacitor: install one only when the user wants that capability, after naming the package and version to them. These are the plugins the magics speak to directly. No adapter or setup script is needed. They're used only inside the native app: in a browser, `$secure` stays on unencrypted `localStorage` and `$biometric.available()` is `false`, so test them on a simulator or device. `$secure` stores values under the plugin's default `capacitor-storage_` prefix. For a different secure-storage plugin, hand an object with async `get`, `set`, `remove`, `keys` and `clear` to `$secure.use(adapter)`.
 
 3. **Write `capacitor.config.json`.** Take `appName` from `manifest.json` `short_name`, and the splash colour from `background_color`. Ask the user for `appId`, a reverse-DNS bundle id they own (`com.acme.app`). It can't be changed after the first store upload. Add a `"PushNotifications": { "presentationOptions": ["badge", "sound", "alert"] }` entry under `plugins` only if the app uses `$push`.
    ```json
@@ -96,7 +98,7 @@ Run Capacitor's CLI as `npx --no-install cap …` and the assets tool as `npx --
    ```
    - The app ships a prerendered copy of the site, so the shell paints without a network.
    - Render into the dot-folder `.app-www`, never `website/`. A `website/` folder switches an SPA project's publish into render mode. Non-dot folders also get copied into later renders.
-   - With a `capacitor.config.*` at the root, `mnfst-render` leaves `ios/`, `android/` and the Capacitor config out of its output, and an `--out` render leaves out the regular `website/` output. Older versions nest the native projects inside the app on every sync. 0.5.56+ also copies a root `.well-known/`. Keep the version pin.
+   - With a `capacitor.config.*` at the root, `mnfst-render` leaves `ios/`, `android/` and the Capacitor config out of its output, and an `--out` render leaves out the regular `website/` output. Older versions nest the native projects inside the app on every sync. 0.5.56+ also copies a root `.well-known/`. Keep the exact `mnfst-render` version in `package.json`.
 5. **Keep native files out of git noise and out of the website.** Append these lines.
 
    `.gitignore`:

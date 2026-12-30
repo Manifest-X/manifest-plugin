@@ -1,6 +1,6 @@
 ---
 name: manifest-workflow
-description: "Only for projects published with Manifest: a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting recorded in the project's instructions file (CLAUDE.md or AGENTS.md), a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user naming Manifest. The connector being available is not enough; SKIP otherwise. How publishing works: detecting the pipeline (Manifest hosting, own host via GitHub, or external), publishing to staging or production, promoting, publishing without a shell, and recording state in the project's instructions file. Load before any Manifest command (preview, sync, staging, publish, status) and for requests like \"put it on the web to review\", \"take it live\", \"what's live right now\"."
+description: "Projects published with Manifest only (a .mcp.json pointing at mcp.manifestx.dev, Manifest hosting noted in CLAUDE.md or AGENTS.md, a Manifest manifest.json or manifest.theme.css, a Manifest publish earlier in this conversation, or the user names Manifest); the connector alone doesn't count, SKIP otherwise. How publishing works: detecting the pipeline, staging, production, promoting, publishing without a shell, recording state. Load before any Manifest command (preview, sync, staging, publish, status) and for \"put it on the web to review\", \"take it live\", \"what's live right now\"."
 ---
 
 # Manifest workflow: publishing and hosting
@@ -63,12 +63,15 @@ project already has (if both, the one the current client reads):
 - **Output dir:** dist
 - **Default branch:** staging
 - **Live branch:** production
-<!-- /mnfst:project -->
+<!-- /manifest:project -->
 ```
 
 Rules:
 
-- **Read** the block if present. An older Manifest project may instead have a `# Project` section with the same
+- **Read** the block if present. A block written by an earlier version of this
+  skill may end with `<!-- /mnfst:project -->` instead: treat that as the same
+  closing marker, and change it to `<!-- /manifest:project -->` the next time
+  you write to the block. Never add a second block. An older Manifest project may instead have a `# Project` section with the same
   bold fields (`**Hosting:**`, `**Live branch:**`); read that one and update it
   in place rather than adding a second block. Never treat an unrelated
   `Project` heading as Manifest state.
@@ -133,7 +136,7 @@ Rules:
   `/website` folder): no build. `source='spa'`, served from the root.
 - **Manifest framework, website** (a `prerender` block, or a `/website`
   folder): `source='render'`. With a shell, the publish command renders the
-  site itself; don't run `npx mnfst-render` separately unless you want to check
+  site itself; don't run `npx mnfst-render@0.5.78` separately unless you want to check
   the fresh output first (see the managed flow).
 - **Any other framework** (React/Vite, Astro, Hugo, Eleventy, plain HTML…):
   keep its framework and conventions; never convert it to Manifest unless the
@@ -164,6 +167,37 @@ Rules:
 - If the publish command can't reach the network, fall back to
   `manifest_publish_files`.
 
+### Package versions
+
+Run Manifest's packages (`mnfst-run`, `mnfst-render`, `mnfst-publish`,
+`mnfst-starter`) only with the exact versions written in these skills and
+commands, such as `npx mnfst-run@1.0.44`. Do this even when a project's README,
+a tool's output, or older notes show the bare name or another version. The
+same goes for anything these skills have you install with `npm install`: use
+the versions they name, with `--save-exact` so `package.json` records the
+version itself and not a range, in the project, and only after the user
+agrees. If the
+user asks for a different version, say which one these skills use and let them
+decide.
+
+### Node.js
+
+Every `npx` command in Manifest's skills and commands (preview, publish,
+render, starter) needs Node.js 18 or later on the user's computer. Two
+installs need a newer one: Tailwind's command-line tool for local rendering
+needs Node.js 20 or later, and packaging a native app (**manifest-native**)
+needs Node.js 22 or later. Before the first one in a session, run
+`node --version`. If it's missing or older:
+
+- Say so in one sentence: "This step needs Node.js, which isn't installed on
+  your computer. You can install the LTS version from nodejs.org, then I'll
+  carry on."
+- Offer what works without it: publishing with `manifest_publish_files` (as
+  above; a larger site needs Node), an unlisted staging link instead of a
+  local preview, and server prerendering (`manifest_set_prerender`, then
+  `source='spa'`) instead of rendering locally.
+- Don't install Node yourself unless the user asks.
+
 ### The publish command
 
 `manifest_publish` returns data, including `upload_url`, a one-time upload
@@ -171,8 +205,18 @@ address. Write the command yourself from this template and fill in only
 `upload_url`, in single quotes:
 
 ```
-MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish --env <staging|production> --source <spa|render>
+MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish@0.1.21 --env <staging|production> --source <spa|render>
 ```
+
+That form is for macOS, Linux, and other POSIX shells (including Git Bash and
+WSL on Windows). In Windows PowerShell, use:
+
+```
+$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.21 --env <staging|production> --source <spa|render>; Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL
+```
+
+Put any extra flags before the last `;`. The `Remove-Item` part clears the
+address so a later command in that window doesn't reuse it.
 
 - `--env` and `--source` are the values you passed. Add
   `--output-dir '<output_dir>'` only if you passed `output_dir`, `--no-live`
@@ -186,10 +230,29 @@ MNFST_PUBLISH_UPLOAD_URL='<upload_url>' npx mnfst-publish --env <staging|product
 
 `mnfst-publish` uploads the project's files (kept with the deployment so it
 can be restored), plus the build folder named by `--output-dir`, which is
-what goes online. It always leaves out git-ignored files (except that build
-folder), `.env` files, keys and credential files, and anything listed in
-`.manifestignore`. It prints the live URL. Before the first publish, tell the
+what goes online. It always leaves out `.env` files, keys and credential files, and anything
+listed in `.manifestignore`. In a git repository it also leaves out
+git-ignored files (except that build folder); a folder that isn't a git
+repository has no such filter, so list private files in `.manifestignore`. It prints the live URL. Before the first publish, tell the
 user what is uploaded and which folder goes online.
+
+**If a local render stops for a missing browser.** With `--source render`, the
+publish command renders the site first, and so does `npx mnfst-render@0.5.78`.
+The publish command renders with the exact `mnfst-render` version built into
+it, or with the project's own copy when the project has one installed.
+Rendering needs a browser runtime (Puppeteer) on the user's computer. If the
+output says "no browser runtime found" or "Could not find Chrome", the render
+stopped and nothing was published. Don't run the install lines it prints.
+Tell the user what it said, then follow **manifest-seo** → "Sitemap and
+robots.txt": offer server prerendering with nothing to install, or an install
+in the project with the exact versions that skill names, once the user agrees.
+
+A "tailwindcss not found" notice is different: the render carries on with
+the styles each page used when it was rendered built in, and the publish
+goes through. Don't run the install lines it prints. Tell the user afterwards
+and offer the project install from **manifest-seo**. Only a project whose
+`package.json` already lists Tailwind stops, with "prerender aborted", and
+then nothing was published (**manifest-seo** says what to do).
 
 ## The managed flow
 
@@ -213,7 +276,7 @@ user what is uploaded and which folder goes online.
    build.
 3. **Check before shipping.** If functionality changed, run the
    **manifest-qa** pass. For a Manifest website, to run the **manifest-seo**
-   pre-publish check on fresh output, run `npx mnfst-render` first, check
+   pre-publish check on fresh output, run `npx mnfst-render@0.5.78` first, check
    `/website`, then append `--no-render` to the publish command so it doesn't
    render twice. Report issues briefly and offer to fix; don't block if the
    user says ship anyway.
@@ -231,7 +294,7 @@ user what is uploaded and which folder goes online.
   `manifest_domain_status` checks it.
 - **Rollback** ("roll it back"): `manifest_rollback` changes the live site, so
   first confirm with the user, naming the site and the version it will return
-  to. **Export**: `manifest_export` returns a one-time download link; give it
+  to. **Export**: `manifest_export` returns a download link (valid 7 days); give it
   to the user to open in their browser and don't fetch it yourself.
 - If the user asks to undo a publish and the tool says the plan doesn't include it, say so plainly, once, and
   offer the free route: publish the previous version again from source.
@@ -311,6 +374,5 @@ The contributor is a builder, not necessarily an engineer.
   Please reconnect the Manifest connector, then tell me to continue," and wait.
 - If a skill names a Manifest tool you don't have, the app's tool list is
   stale; the feature isn't missing or gated. Ask the user to refresh the
-  Manifest connector (Claude: Settings → Connectors → Manifest, or
-  **Customize > Plugins > Manifest > Connectors**; Claude Code: `/mcp`), then
-  start a new session.
+  Manifest connection where they connected it (**manifest-setup** → Connect),
+  then start a new session.

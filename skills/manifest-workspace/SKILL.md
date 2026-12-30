@@ -1,6 +1,6 @@
 ---
 name: manifest-workspace
-description: "Claude Code only, for a session opened at a PARENT folder containing several Manifest framework project subfolders (each with a Manifest manifest.json). SKIP in any other setup. Use when the preview targets the wrong project, refuses to start, or sits on \"Awaiting server\". Sets up per-project previews so any child can be previewed without port collisions. Triggers on \"previewing the wrong project\", \"it's serving the sibling site\", \"Awaiting server\", \"I opened a folder with several Manifest projects\", \"set up previews for my repos folder\". SKIP for a single-project session."
+description: "Claude Code only, when the session is opened at a parent folder holding several Manifest framework projects. Fixes previews that target the wrong project, won't start, or sit on \"Awaiting server\". SKIP for a single-project session."
 ---
 
 # Parent-workspace previews (multiple Manifest projects in one folder)
@@ -34,21 +34,33 @@ Two facts that make this clean:
      "version": "0.0.1",
      "configurations": [
        { "name": "<child-folder>", "runtimeExecutable": "npx",
-         "runtimeArgs": ["mnfst-run", "--no-open"], "cwd": "<child-folder>", "autoPort": true }
+         "runtimeArgs": ["mnfst-run@1.0.44", "--attach", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
      ]
    }
    ```
 
    - One entry per child, `name` and `cwd` both set to the child folder name.
+   - **Include `--attach`.** If a server is already running for that project
+     (from a terminal or `/mnfst:preview`), the panel shares it. Without the flag the
+     command exits and the panel sits on "Awaiting server". A shared server keeps
+     the options it was started with: if the page has no edit bar, it was started
+     without `--edit`. Stop it if you started it, or ask the user to, then start
+     this configuration again.
    - **Include `--no-open`.** Inside Claude Code the preview panel *is* the
      browser; without this flag `mnfst-run` also pops a separate OS browser tab
      on every start. (`mnfst-run` auto-detects Claude Code and suppresses it
      anyway, but the explicit flag guarantees it regardless of env.)
+   - **Include `--edit`.** It makes the preview editable: a bar at the bottom of
+     the page lets the user change content in place, saved to the project's files.
+     So the user can change files too: read a file again right before you change
+     it, even if you read it earlier in this conversation, change only the part
+     you need, and never rewrite a whole file from memory.
    - **Merge, don't clobber:** if a parent `launch.json` already exists, add the
      missing project configs and leave any non-Manifest entries alone.
 
 3. **Make each child's own config dynamic too.** For every child that has its own
-   `.claude/launch.json`, ensure its configuration has `"autoPort": true`. A
+   `.claude/launch.json`, ensure its configuration has `"autoPort": true` and the
+   same `mnfst-run` arguments as above. A
    fixed `"port"` is fine as a *preferred* port (autoPort resolves conflicts),
    but if several children share the same hardcoded port, prefer removing it (so
    it defaults) or giving distinct ones — autoPort handles either.
@@ -59,7 +71,9 @@ Two facts that make this clean:
      watches another. Keep the port only in the config's `"port"` field (as the
      preferred), not as a runtimeArgs flag.
 
-4. **Tell the user how to pick.** In the preview panel they choose which config
+4. **Tell the user what you wrote and how to pick.** Say in one short sentence
+   which file you added preview entries to, for example: "I added a preview
+   entry for each project to `.claude/launch.json`." In the preview panel they choose which config
    (project) to run. If the panel won't let them choose among configs, the
    simplest path is to **open the session directly in the child repo** —
    its own `.claude/launch.json` is then unambiguous.

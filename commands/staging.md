@@ -1,5 +1,5 @@
 ---
-description: "Manifest: put the current work on a reviewable staging URL for a project published with Manifest. Publishes to Manifest hosting, or commits and pushes the staging branch when the project uses its own host. Runs end to end once asked."
+description: "Manifest: put the current work on a reviewable staging URL for a project published with Manifest (Manifest hosting, or the staging branch on the project's own host). Runs end to end once asked."
 argument-hint: "[commit message]"
 ---
 
@@ -28,7 +28,7 @@ Optional commit message from the user: $ARGUMENTS (if present, use it verbatim i
 
 3. **Sync if behind.** `git fetch origin <default>`, then `git rev-list --count <default>..origin/<default>`. If > 0: set uncommitted work aside safely, following every step of manifest-workflow → "Setting work aside to pull" (never a bare `git stash`; skip the restore if nothing was stashed), `git pull --rebase origin <default>`, restore it by SHA and drop the entry, and report briefly ("Synced N new commits first."). On any conflict, stop and hand off to `/mnfst:sync`.
 
-4. **Pre-render (Manifest website projects only).** Collect changed files (`git diff --name-only HEAD` plus `git ls-files --others --exclude-standard`). Render only if a changed file outside `/website/` is `.html`, `.css`, `.json`, `.yaml`, `.yml`, `.csv`, or `.md`; otherwise skip and say why. To render, run `npx mnfst-render` in the background and stream short progress updates. On error, stop and explain; don't commit.
+4. **Pre-render (Manifest website projects only).** Collect changed files (`git diff --name-only HEAD` plus `git ls-files --others --exclude-standard`). Render only if a changed file outside `/website/` is `.html`, `.css`, `.json`, `.yaml`, `.yml`, `.csv`, or `.md`; otherwise skip and say why. To render, run `npx mnfst-render@0.5.78` in the background and stream short progress updates. On error, stop and explain; don't commit.
 
 4a. **Pre-publish checks.** If functionality changed, run the **manifest-qa** pass. For a Manifest website, after rendering, run the **manifest-seo** pre-publish check on `/website`. Report issues as a short list and offer to fix before pushing. Non-blocking: if clean, or the user says ship anyway, continue.
 
@@ -44,6 +44,7 @@ Optional commit message from the user: $ARGUMENTS (if present, use it verbatim i
 
 - Not on the default branch.
 - `mnfst-render` or the project's build fails: don't commit or publish.
+- A local render (from `mnfst-render` or the publish command) stops with "no browser runtime found" or "Could not find Chrome": nothing was published. Don't install anything on your own and don't run the install lines it prints. Tell the user what it printed, then offer the two choices in manifest-workflow → "If a local render stops for a missing browser".
 - Staged files that look like secrets (`.env`, `*.key`, `*.pem`, `credentials*`): stop and warn.
 - Merge conflict during auto-sync: hand off to `/mnfst:sync`.
 - Unexpected git state (detached HEAD, merge or rebase in progress, wrong remote): stop and explain.
