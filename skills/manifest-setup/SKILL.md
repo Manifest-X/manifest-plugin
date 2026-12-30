@@ -65,11 +65,13 @@ continue." A signed-in user with no projects is the normal start.
    in the Manifest project block in the instructions file (see manifest-workflow).
 4. **Report the URL** in one line, and offer the next step: review, then "take
    it live". On the first publish, mention that sites on the free plan show a
-   small "Made with Manifest" badge, which Manifest Pro removes.
+   small "Made with Manifest" badge.
 
 ## 3. First build from scratch
 
 - **"With Manifest", or no framework named**: build on the Manifest framework.
+  If no framework was named, say so in one sentence first, and that any
+  framework that builds to static files works too.
   In a session with a shell, the project needs an **empty
   folder**: the starter stops if same-named files exist (`index.html`,
   `README.md`, `LICENSE.md`, `privacy.md`, `components/`, `assets/`). If the

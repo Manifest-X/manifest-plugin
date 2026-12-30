@@ -34,23 +34,33 @@ Two facts that make this clean:
      "version": "0.0.1",
      "configurations": [
        { "name": "<child-folder>", "runtimeExecutable": "npx",
-         "runtimeArgs": ["mnfst-run@1.0.43", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
+         "runtimeArgs": ["mnfst-run@1.0.43", "--attach", "--no-open", "--edit"], "cwd": "<child-folder>", "autoPort": true }
      ]
    }
    ```
 
    - One entry per child, `name` and `cwd` both set to the child folder name.
+   - **Include `--attach`.** If a server is already running for that project
+     (from a terminal or `/mnfst:preview`), the panel shares it. Without the flag the
+     command exits and the panel sits on "Awaiting server". A shared server keeps
+     the options it was started with: if the page has no edit bar, it was started
+     without `--edit`. Stop it if you started it, or ask the user to, then start
+     this configuration again.
    - **Include `--no-open`.** Inside Claude Code the preview panel *is* the
      browser; without this flag `mnfst-run` also pops a separate OS browser tab
      on every start. (`mnfst-run` auto-detects Claude Code and suppresses it
      anyway, but the explicit flag guarantees it regardless of env.)
    - **Include `--edit`.** It makes the preview editable: a bar at the bottom of
      the page lets the user change content in place, saved to the project's files.
+     So the user can change files too: read a file again right before you change
+     it, even if you read it earlier in this conversation, change only the part
+     you need, and never rewrite a whole file from memory.
    - **Merge, don't clobber:** if a parent `launch.json` already exists, add the
      missing project configs and leave any non-Manifest entries alone.
 
 3. **Make each child's own config dynamic too.** For every child that has its own
-   `.claude/launch.json`, ensure its configuration has `"autoPort": true`. A
+   `.claude/launch.json`, ensure its configuration has `"autoPort": true` and the
+   same `mnfst-run` arguments as above. A
    fixed `"port"` is fine as a *preferred* port (autoPort resolves conflicts),
    but if several children share the same hardcoded port, prefer removing it (so
    it defaults) or giving distinct ones — autoPort handles either.

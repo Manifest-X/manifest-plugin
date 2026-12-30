@@ -1,7 +1,7 @@
 {
   "note": "skills/ and commands/ are generated from Manifest-MCP claude-payload/ by scripts/build-plugin.mjs. Edit them there, never here.",
   "files": {
-    "commands/preview.md": "b0c74771df414fb1c4ea8a8e6802df1653385413837943f59171c8e001fecc52",
+    "commands/preview.md": "4a3b15d090260f5a71186b6a93e8fab494bd89ddfe97a7913edeb3b915646d0f",
     "commands/publish.md": "51602fde88dc389ddaabbec646c654c961b662c500414f82007142bc115f2366",
     "commands/staging.md": "28386df76064bd1ad9806cd52b56b4eed320f75d9292a65d07c255302602f068",
     "commands/status.md": "2f6d6423bc49a01728a6bcb2ea2582a7674dff64a02ede67c7d7ee9a8c69b4ba",
@@ -13,7 +13,7 @@
     "skills/manifest-data/SKILL.md": "96ddf9475af07a5361fd4b04fc7c63a7be2a080fa0dfdea29cf98de7e9391624",
     "skills/manifest-deploy/SKILL.md": "e3b8eff8d1a026c575de6518bd7159ac2e9698854dfbf21af28b7a0b6357b318",
     "skills/manifest-form/SKILL.md": "7db4beebd3ddedc20889330b8ead3211c498f63adad616d5fb3bff47408d7817",
-    "skills/manifest-framework/SKILL.md": "3f89a849711f752a822312716a3d7bf33a0f2bcb38ca978894bc66d479305c81",
+    "skills/manifest-framework/SKILL.md": "5711635889aa5e7cdfbd5e8d3bc7e2b04d2a9d189ccda09f9e168d6020e60378",
     "skills/manifest-github/SKILL.md": "f0a85651c78ccb33ba833a1682ad0e72de2f60a8274a1642e59f099420f94456",
     "skills/manifest-help/SKILL.md": "88318dbf0153706f47c7fc7b3edc241ca9600f56c0b79b4ac53ff0141658db75",
     "skills/manifest-layout/SKILL.md": "9897c3f8b2db20f7b13b34676483f9e9721fb709e0e35c58ac35ed626e837986",
@@ -24,11 +24,11 @@
     "skills/manifest-performance/SKILL.md": "78dde8308a6a7760df51c6be3afc7da9952525c769094661aaceffa3d6cb8e5a",
     "skills/manifest-qa/SKILL.md": "9748e2bb328407cf0384444ee3211e6d9284bb1c8d4dd528e3d65adfb9428c0a",
     "skills/manifest-seo/SKILL.md": "f4eb4630d08883c58d45bb91120e27fb01c1ccf6b1887cbd9bd0feb3e3271390",
-    "skills/manifest-setup/SKILL.md": "7719849d55a48d2339e60dcb8ff607dc75ebc96ec3a4a997a7f4bc68ff0bc789",
+    "skills/manifest-setup/SKILL.md": "ce0f730911e09410e49c9753aa7efe7d286b108cc83ff000b5ab9555f8941bf9",
     "skills/manifest-styling/SKILL.md": "ab82732cbcaa1ed7bf85f080ebc5657de60b244b963d0904b0c73f6cc4eaff1f",
     "skills/manifest-theme/SKILL.md": "2e56478a73a3e2f2984d5af7dc70c8f83abd4d9555156f6095904f61e1c3cccb",
     "skills/manifest-verify/SKILL.md": "3ba7a7a92b603b667007f0e0a9b85e92d5402eed49b94b46d982fabba3eff892",
     "skills/manifest-workflow/SKILL.md": "4da58ecb3cfe44ed6d79cc9b9e958b3ea7a605101cf6e6219b01d7af4c9269f1",
-    "skills/manifest-workspace/SKILL.md": "afb904ab4483a6575942b50e496cc62d10af76a4093d024697d596a30f728342"
+    "skills/manifest-workspace/SKILL.md": "2e08a86cd544ca3065d47c43f2988d5a32c6bfaac75d2d03d00ace54dbe62d31"
   }
 }
