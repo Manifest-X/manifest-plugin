@@ -253,7 +253,11 @@ Authoring (projects built on the Manifest framework):
   includes your message, the email address you add (if any), the project's
   Manifest id (which can be matched to the account that owns it), the editor
   version, interface language, operating system, browser type, and the kind of app
-  that started the preview.
+  that started the preview. Manifest also records your country, worked out from
+  the request. The message and these details are emailed to the Manifest team,
+  together with that project's name and its owner's email address when the
+  project id matches a Manifest project. Feedback is kept with no set expiry;
+  email team@manifestx.dev to have yours deleted.
 - **Google Fonts, Iconify, and jsDelivr** are contacted by the preview's editor
   when you use these tools. The font menu gets its list, samples, and the font you
   choose from Google Fonts (`fonts.google.com`, `fonts.googleapis.com`, and
@@ -264,7 +268,13 @@ Authoring (projects built on the Manifest framework):
   editor loads its staging or live address to see which plan it's on.
 - **npm** serves the Manifest command-line packages below when the assistant runs them
   with `npx` (Manifest's own packages, source at https://github.com/Manifest-X/Manifest),
-  and the Capacitor packages if you package a native app.
+  and the Capacitor packages if you package a native app. It also serves
+  Puppeteer, and Tailwind's command-line tool for Tailwind projects, if you agree
+  to install them for local rendering.
+- **Google's Chrome for Testing download servers** (`storage.googleapis.com`)
+  serve the Chromium browser that Puppeteer downloads to your computer when it's
+  installed. Rendering a site on your computer needs it; server prerendering on
+  Manifest hosting needs nothing installed.
 - **CocoaPods or Swift Package Manager, GitHub, and Gradle repositories** serve
   the iOS and Android dependencies that `cap add` and `cap sync` download when
   you package a native app (`manifest-native`).
@@ -289,7 +299,10 @@ subject to your permission settings):
 - `npx mnfst-publish@0.1.20`: publishes the project. The assistant writes the
   command itself from the plugin's own template; `manifest_publish` supplies
   only a one-time upload address on `mcp.manifestx.dev`, filled in single
-  quotes. It uploads the project's files (kept with the deployment so it can be
+  quotes. The address is passed in the `MNFST_PUBLISH_UPLOAD_URL` environment
+  variable: set on the same line in macOS and Linux shells, or with
+  `$env:MNFST_PUBLISH_UPLOAD_URL = '<address>'; npx mnfst-publish@0.1.20 …` in
+  Windows PowerShell. It uploads the project's files (kept with the deployment so it can be
   restored) plus the build folder you set, which is what goes online. It
   always leaves out git-ignored files (except that build folder), `.env`
   files, keys and credential files, and refuses to upload anywhere but
@@ -306,12 +319,24 @@ subject to your permission settings):
   you publish. When you choose to, it can also open a file in your code editor or
   show the project's folder. In an app that starts previews from its own panel,
   `--attach` is added so the panel can share a preview that's already running.
-- `npx mnfst-render@0.5.77`: pre-renders a Manifest website.
-- `npm install`, `npx --no-install cap`, and `npx --no-install
-  @capacitor/assets` when you package a project as a native app
-  (`manifest-native`). The assistant lists the packages and asks before installing
-  them, and asks before the assets step replaces existing icons and splash
-  screens.
+- `npx mnfst-render@0.5.77`: pre-renders a Manifest website on your computer. It
+  needs Puppeteer, which downloads a Chromium browser, and Tailwind's
+  command-line tool for Tailwind projects. If they're missing, the assistant
+  tells you and offers server prerendering instead, which needs nothing
+  installed.
+- `npm install -D` with exact versions (`puppeteer`, `tailwindcss`, and
+  `@tailwindcss/cli`) for local rendering, in the project only and only after you
+  agree, and `npx --no-install puppeteer browsers install chrome` if npm skipped
+  the browser download. Nothing is installed globally.
+- `npm install` with exact versions, `npx --no-install cap`, and `npx
+  --no-install @capacitor/assets` when you package a project as a native app
+  (`manifest-native`): the Capacitor 8 packages, `mnfst-render`,
+  `@capacitor/assets`, and Puppeteer, plus a Capacitor plugin for each device
+  feature you use. Three of those plugins are community packages
+  (`@aparajita/capacitor-secure-storage`, `@aparajita/capacitor-biometric-auth`,
+  and `@capgo/capacitor-native-biometric`). The assistant lists the packages and
+  versions and asks before installing them, and asks before the assets step
+  replaces existing icons and splash screens.
 - Your project's own build and dev commands (for example `npm run build`).
 - `git`, and `gh` (the GitHub CLI) for the GitHub workflow. The assistant asks before
   installing `gh`.
@@ -322,10 +347,15 @@ subject to your permission settings):
 **Files the assistant may write in your project**:
 
 - the site's own files, including the Manifest starter template for a new project;
-- a short Manifest project block in the instructions file (project id, hosting choice,
-  site URLs, last published versions) so later sessions pick up where you left
-  off;
+- a short Manifest project block in the project instructions file (`CLAUDE.md` or
+  `AGENTS.md`, created if the project has neither): project id, hosting choice,
+  site URLs, and last published versions, so later sessions pick up where you
+  left off;
 - `.gitignore` entries that keep secrets out of git;
+- for local rendering, after you agree to the install: `package.json`,
+  `package-lock.json`, and `node_modules/`, with a `.gitignore` line for
+  `node_modules/` and `.manifestignore` lines that keep the package files off
+  the published site;
 - for a native app (`manifest-native`): `capacitor.config.json` (merged into an
   existing one, never overwritten); `package.json` scripts (merged, keeping
   yours), with `package-lock.json` and `node_modules/` from the installs; the
@@ -333,9 +363,10 @@ subject to your permission settings):
   and permission edits to `AndroidManifest.xml`; generated icons and splash
   screens; `.gitignore` lines (`node_modules/`, `.app-www*`); and
   `.manifestignore` lines that keep the native files off the published site;
-- in Claude Code, preview settings in the project's `.claude/launch.json`, or, in a
+- in Claude Code, a preview entry in the project's `.claude/launch.json`, or, in a
   folder holding several Manifest projects, in that folder's and each project's
-  own `.claude/launch.json` (`manifest-workspace`);
+  own `.claude/launch.json` (`manifest-workspace`). The assistant tells you when
+  it adds one;
 - never a new `.env` or `.mcp.json`: the plugin provides the connector, and
   publishing through it needs no key. With your OK, the assistant removes a
   leftover Manifest entry from an existing `.mcp.json`. Headless or CI publishing is set up by
