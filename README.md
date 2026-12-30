@@ -211,6 +211,13 @@ Authoring (projects built on the Manifest framework):
 - **A teammate's email address** goes to Manifest when you invite them to a
   Manifest project (`manifest_invite`, part of Manifest Pro), so Manifest can
   email them a link to join.
+- **Manifest's API** (`api.manifestx.dev`) receives anonymous usage stats from
+  the local preview's editor: daily counts of which editor tools were used, with
+  the editor version, interface language, operating system and browser type,
+  under a random id made fresh each day. Never your pages, text or files. Turn
+  it off with **Share anonymous usage stats** in the editor's menu, or set
+  `DO_NOT_TRACK=1` or `MANIFEST_TELEMETRY=0`. Feedback you send from the
+  editor's menu goes there too, with the email address you add, if any.
 - **npm** serves the Manifest command-line packages below when the assistant runs them
   with `npx` (Manifest's own packages, source at https://github.com/Manifest-X/Manifest),
   and the Capacitor packages if you package a native app.
