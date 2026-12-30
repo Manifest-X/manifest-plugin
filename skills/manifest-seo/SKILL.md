@@ -91,15 +91,16 @@ Prerendered projects get `sitemap.xml` and `robots.txt` **generated automaticall
 
 Without prerendering, search engines and AI crawlers see little more than the empty page shell: most run little or no JavaScript. Any site that should be found needs prerendering:
 - **On Manifest hosting (simplest):** call `manifest_set_prerender` with `enabled: true`. Every production release (a promote, or a publish straight to production) is rendered on Manifest's servers, with nothing installed locally. Staging is served as built.
-- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes) and, with `data-tailwind`, Tailwind's command-line tool. It uses a copy in the project, or a global one already on the device.
-  - If the render stops with "no browser runtime found" or "tailwindcss not found", don't install anything yet, and don't run the install lines the render prints. Tell the user what it printed and offer two choices: turn on server prerendering (above; nothing to install), or install the missing tools in this project.
+- **Locally:** `npx mnfst-render@0.5.77` writes `/website/`; publish it with `source: 'render'`. It needs Puppeteer (which downloads a Chromium browser, a few hundred megabytes). With `data-tailwind` it also uses Tailwind's command-line tool to build the styles into the pages. It uses a copy in the project, or a global one already on the device.
+  - **No browser: the render stops.** It stops with "no browser runtime found" when Puppeteer isn't installed, or with "Could not find Chrome" when Puppeteer is installed but its browser isn't. Nothing was rendered, and a publish that was rendering first published nothing. Don't install anything yet, and don't run the install lines the render prints. Tell the user what it printed and offer two choices: turn on server prerendering (above; nothing to install), or install what's missing in this project.
+  - **No Tailwind tool: the render carries on.** "tailwindcss not found" is a notice, not a stop. The render finishes, the pages build their Tailwind styles in the visitor's browser as they do in the preview, and a publish that was rendering first goes through. Don't run the install lines it prints. Afterwards, tell the user the site rendered without built-in Tailwind styles, and offer the Tailwind install below so the next render builds them in. One exception: a project whose `package.json` already lists `tailwindcss` or `@tailwindcss/cli` stops with "prerender aborted", and nothing is published. Its own packages aren't installed, so once the user agrees, run `npm ci`, which installs the versions in the project's lock file, and render again. With no lock file, tell the user and let them choose.
   - Only after the user agrees to installing, run from the project root just the line that's needed. They're saved as `devDependencies`:
     ```bash
-    npm install -D puppeteer@24.43.1
-    npm install -D tailwindcss@4.3.1 @tailwindcss/cli@4.3.1
+    npm install -D --save-exact puppeteer@24.43.1
+    npm install -D --save-exact tailwindcss@4.3.1 @tailwindcss/cli@4.3.1
     ```
-    Use these exact versions and never a global (`-g`) install. This creates `package.json` and `node_modules/` if the project had neither: add `node_modules/` to `.gitignore`, and on Manifest hosting add `/package.json` and `/package-lock.json` to `.manifestignore`. Tell the user which files you added.
-  - If the render still finds no browser, npm skipped Puppeteer's download step: run `npx --no-install puppeteer browsers install chrome` (the project's own copy), then render again.
+    Use these exact versions, keep `--save-exact` so `package.json` records the version itself and not a range, and never use a global (`-g`) install. The Tailwind line needs Node.js 20 or later. This creates `package.json`, `package-lock.json`, and `node_modules/` if the project had none: add `node_modules/` to `.gitignore`, keep `package.json` and `package-lock.json` in git when the project uses it, and on Manifest hosting add `/package.json` and `/package-lock.json` to `.manifestignore`. Tell the user which files you added.
+  - If the render then stops with "Could not find Chrome", npm skipped Puppeteer's download step: run `npx --no-install puppeteer browsers install chrome-headless-shell` (the project's own copy of Puppeteer), then render again.
 
 ### Verify
 

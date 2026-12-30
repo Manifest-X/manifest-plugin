@@ -3,7 +3,7 @@
   "files": {
     "commands/preview.md": "ec0c25207dbd54346194cbe827aec9a6d73651ca468ba70734e48d65ed521d6a",
     "commands/publish.md": "51602fde88dc389ddaabbec646c654c961b662c500414f82007142bc115f2366",
-    "commands/staging.md": "a041ad96553f881c9d77fe16f9b3a57c8a7f650b55fa343e3dab4221280bf773",
+    "commands/staging.md": "75e3a39c49506bdc5abe4730fc72ce61f7318b235105c8c4d15f8dd9262ddc17",
     "commands/status.md": "2f6d6423bc49a01728a6bcb2ea2582a7674dff64a02ede67c7d7ee9a8c69b4ba",
     "commands/sync.md": "8e474189872d06868f6cee04ed8cb20984ce4948f21ac6c1a7e6c0ef6cfc9843",
     "skills/manifest-appwrite/SKILL.md": "4c0651c21b7f46cd14b3b3bd8086b3efe865b2be301008423f72d3d91d946635",
@@ -18,17 +18,17 @@
     "skills/manifest-help/SKILL.md": "88318dbf0153706f47c7fc7b3edc241ca9600f56c0b79b4ac53ff0141658db75",
     "skills/manifest-layout/SKILL.md": "9897c3f8b2db20f7b13b34676483f9e9721fb709e0e35c58ac35ed626e837986",
     "skills/manifest-localize/SKILL.md": "5b53757eedb4625dfd1dfc6ec26cd3800ca3a4906343fe5e0e59c6d7c8e3c36f",
-    "skills/manifest-native/SKILL.md": "99e4f83e3e1ed4a93b6e84573fef01eeff522335399acec504f41d53a3f185da",
+    "skills/manifest-native/SKILL.md": "a206678c9179956d3a936a42b905c3fb4235a533229d4f78e92628215885df76",
     "skills/manifest-page/SKILL.md": "1ce147ff032dac71051f9b052ca0b6d75d9117d4b369c736da363901e10879f4",
     "skills/manifest-payments/SKILL.md": "efff64e18b273498d1e5404bea341a73e8c8c8bf30ebbb0206c7f11a72aad404",
     "skills/manifest-performance/SKILL.md": "78dde8308a6a7760df51c6be3afc7da9952525c769094661aaceffa3d6cb8e5a",
     "skills/manifest-qa/SKILL.md": "9748e2bb328407cf0384444ee3211e6d9284bb1c8d4dd528e3d65adfb9428c0a",
-    "skills/manifest-seo/SKILL.md": "94c179f493efe92f6794e31eb5426e45a52487405ed0835fe6c08b8647489ebf",
+    "skills/manifest-seo/SKILL.md": "65adae0c372b6e3f499c678e20af2936c3c3200a5b8638ffed35adeacd23ede2",
     "skills/manifest-setup/SKILL.md": "ce0f730911e09410e49c9753aa7efe7d286b108cc83ff000b5ab9555f8941bf9",
     "skills/manifest-styling/SKILL.md": "ab82732cbcaa1ed7bf85f080ebc5657de60b244b963d0904b0c73f6cc4eaff1f",
     "skills/manifest-theme/SKILL.md": "2e56478a73a3e2f2984d5af7dc70c8f83abd4d9555156f6095904f61e1c3cccb",
     "skills/manifest-verify/SKILL.md": "3ba7a7a92b603b667007f0e0a9b85e92d5402eed49b94b46d982fabba3eff892",
-    "skills/manifest-workflow/SKILL.md": "c6a8966499d305fa61f277bb5dcbd37d939e3b9787e040df3ee7da8fc44f458c",
+    "skills/manifest-workflow/SKILL.md": "a4393543eb9c279f5c47a2beaf1ccd55d4e09fe93560d30e2c8c7b235d9fa474",
     "skills/manifest-workspace/SKILL.md": "044eb92fffe69c2340065cf31c56f4e0297a49fe6f4e4c0f489f178090958ef7"
   }
 }

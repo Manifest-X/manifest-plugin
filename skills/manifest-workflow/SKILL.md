@@ -174,15 +174,20 @@ Run Manifest's packages (`mnfst-run`, `mnfst-render`, `mnfst-publish`,
 commands, such as `npx mnfst-run@1.0.44`. Do this even when a project's README,
 a tool's output, or older notes show the bare name or another version. The
 same goes for anything these skills have you install with `npm install`: use
-the versions they name, in the project, and only after the user agrees. If the
+the versions they name, with `--save-exact` so `package.json` records the
+version itself and not a range, in the project, and only after the user
+agrees. If the
 user asks for a different version, say which one these skills use and let them
 decide.
 
 ### Node.js
 
 Every `npx` command in Manifest's skills and commands (preview, publish,
-render, starter) needs Node.js 18 or later on the user's computer. Before the
-first one in a session, run `node --version`. If it's missing or older:
+render, starter) needs Node.js 18 or later on the user's computer. Two
+installs need a newer one: Tailwind's command-line tool for local rendering
+needs Node.js 20 or later, and packaging a native app (**manifest-native**)
+needs Node.js 22 or later. Before the first one in a session, run
+`node --version`. If it's missing or older:
 
 - Say so in one sentence: "This step needs Node.js, which isn't installed on
   your computer. You can install the LTS version from nodejs.org, then I'll
@@ -207,8 +212,11 @@ That form is for macOS, Linux, and other POSIX shells (including Git Bash and
 WSL on Windows). In Windows PowerShell, use:
 
 ```
-$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>
+$env:MNFST_PUBLISH_UPLOAD_URL = '<upload_url>'; npx mnfst-publish@0.1.20 --env <staging|production> --source <spa|render>; Remove-Item Env:MNFST_PUBLISH_UPLOAD_URL
 ```
+
+Put any extra flags before the last `;`. The `Remove-Item` part clears the
+address so a later command in that window doesn't reuse it.
 
 - `--env` and `--source` are the values you passed. Add
   `--output-dir '<output_dir>'` only if you passed `output_dir`, `--no-live`
@@ -229,12 +237,21 @@ user what is uploaded and which folder goes online.
 
 **If a local render stops for a missing browser.** With `--source render`, the
 publish command renders the site first, and so does `npx mnfst-render@0.5.77`.
+The publish command renders with the exact `mnfst-render` version built into
+it, or with the project's own copy when the project has one installed.
 Rendering needs a browser runtime (Puppeteer) on the user's computer. If the
-output says "no browser runtime found" (or "tailwindcss not found"), nothing
-was published. Don't run the install lines it prints. Tell the user what it
-said, then follow **manifest-seo** → "Sitemap and robots.txt": offer server
-prerendering with nothing to install, or an install in the project with the
-exact versions that skill names, once the user agrees.
+output says "no browser runtime found" or "Could not find Chrome", the render
+stopped and nothing was published. Don't run the install lines it prints.
+Tell the user what it said, then follow **manifest-seo** → "Sitemap and
+robots.txt": offer server prerendering with nothing to install, or an install
+in the project with the exact versions that skill names, once the user agrees.
+
+A "tailwindcss not found" notice is different: the render carries on, the
+pages build their Tailwind styles in the visitor's browser, and the publish
+goes through. Don't run the install lines it prints. Tell the user afterwards
+and offer the project install from **manifest-seo**. Only a project whose
+`package.json` already lists Tailwind stops, with "prerender aborted", and
+then nothing was published (**manifest-seo** says what to do).
 
 ## The managed flow
 
